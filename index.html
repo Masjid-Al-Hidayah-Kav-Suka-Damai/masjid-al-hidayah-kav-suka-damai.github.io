@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerakan Shodaqoh & Amal Jariyah — Masjid Al-Hidayah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --g1: #064e3b;
+      --g2: #047857;
+      --g3: #10b981;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --bg-page: #f0fdf7;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    body[data-theme="ocean"] {
+      --g1: #1e3a8a; --g2: #2563eb; --g3: #38bdf8;
+      --accent: #2563eb; --accent-soft: #eff6ff; --accent-border: #bfdbfe; --bg-page: #f0f7ff;
+    }
+    body[data-theme="sunset"] {
+      --g1: #7c2d12; --g2: #ea580c; --g3: #fb923c;
+      --accent: #ea580c; --accent-soft: #fff7ed; --accent-border: #fed7aa; --bg-page: #fffaf5;
+    }
+    body[data-theme="lavender"] {
+      --g1: #4c1d95; --g2: #7c3aed; --g3: #a78bfa;
+      --accent: #7c3aed; --accent-soft: #f5f3ff; --accent-border: #ddd6fe; --bg-page: #faf8ff;
+    }
+    body[data-theme="rose"] {
+      --g1: #881337; --g2: #e11d48; --g3: #fb7185;
+      --accent: #e11d48; --accent-soft: #fff1f2; --accent-border: #fecdd3; --bg-page: #fff7f8;
+    }
+    body[data-theme="midnight"] {
+      --g1: #0f172a; --g2: #334155; --g3: #64748b;
+      --accent: #334155; --accent-soft: #f1f5f9; --accent-border: #cbd5e1; --bg-page: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+      transition: background 0.3s ease;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%);
+      color: #ffffff;
+      padding: 28px 18px 72px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      top: -90px; right: -70px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .badge-masjid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .theme-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .theme-dot:hover, .theme-dot.active {
+      transform: scale(1.22);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 4.2vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: clamp(14px, 2.5vw, 16px);
+      opacity: 0.95;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hero-addr {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: -48px auto 0;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .total-amount {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .target-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--g2), var(--g3));
+      border-radius: 999px;
+      transition: width 0.7s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-box small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .stat-box strong {
+      font-size: clamp(15px, 2.8vw, 19px);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .search-input, .filter-select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus, .filter-select:focus {
+      border-color: var(--accent);
+    }
+    .search-input { flex: 1 1 220px; }
+    .filter-select { flex: 0 1 180px; }
+    .btn-refresh {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--g2), var(--g3));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-refresh:active { transform: scale(0.97); }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-title h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .count-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    thead th {
+      text-align: left;
+      padding: 11px 12px;
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: #f8fafc; }
+
+    .badge-no {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .nominal-cell {
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .mobile-list { display: none; }
+    .donor-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .donor-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .donor-name {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+    .donor-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 6px;
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .spinner {
+      width: 30px; height: 30px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hadits-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+    .hadits-box strong { color: var(--accent); display: block; margin-bottom: 4px; }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 9px;
+    }
+    .contact-chip {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .contact-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .contact-chip strong { font-size: 13px; color: var(--text-main); }
+    .contact-chip span { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 20px;
+      padding: 0 16px;
+    }
+
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .table-wrap { display: none; }
+      .mobile-list { display: block; }
+      .card { padding: 16px; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body data-theme="emerald">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="top-bar">
+        <div class="badge-masjid">🕌 Transparansi Donasi Resmi</div>
+        <div class="theme-picker" title="Pilih Tema Warna">
+          <button class="theme-dot active" data-set-theme="emerald" style="background:linear-gradient(135deg,#065f46,#10b981)" aria-label="Hijau Masjid"></button>
+          <button class="theme-dot" data-set-theme="ocean" style="background:linear-gradient(135deg,#1e3a8a,#38bdf8)" aria-label="Biru Langit"></button>
+          <button class="theme-dot" data-set-theme="sunset" style="background:linear-gradient(135deg,#9a3412,#fb923c)" aria-label="Senja"></button>
+          <button class="theme-dot" data-set-theme="lavender" style="background:linear-gradient(135deg,#4c1d95,#a78bfa)" aria-label="Ungu"></button>
+          <button class="theme-dot" data-set-theme="rose" style="background:linear-gradient(135deg,#881337,#fb7185)" aria-label="Mawar"></button>
+          <button class="theme-dot" data-set-theme="midnight" style="background:linear-gradient(135deg,#0f172a,#64748b)" aria-label="Malam"></button>
+        </div>
+      </div>
+      <h1>Gerakan Shodaqoh &amp; Amal Jariyah<br/>Masjid Al-Hidayah</h1>
+      <p class="hero-sub">Program Pengadaan Karpet &amp; Pendingin Ruangan (AC)</p>
+      <p class="hero-addr">Kav. Suka Damai RT 03 / RW 06, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan & Progress Target -->
+    <section class="card">
+      <div class="progress-header">
+        <div>
+          <div class="progress-label">Total Dana Terkumpul</div>
+          <div class="total-amount" id="totalDana">Rp 0</div>
+        </div>
+        <div class="target-text">
+          Target: <strong>Rp 200.000.000</strong> (2.000 Sertifikat)
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <small>Capaian Target</small>
+          <strong id="persenTarget">0%</strong>
+        </div>
+        <div class="stat-box">
+          <small>Jumlah Donatur / Transaksi</small>
+          <strong id="totalDonatur">0 Data</strong>
+        </div>
+        <div class="stat-box">
+          <small>Setara Sertifikat (@100rb)</small>
+          <strong id="setaraSertifikat">0 / 2.000</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Donatur -->
+    <section class="card">
+      <div class="section-title">
+        <h2>Daftar Donatur &amp; Pemegang Sertifikat</h2>
+        <span class="count-pill" id="filteredCount">Memuat...</span>
+      </div>
+
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari nama donatur, nomor kertas, atau petugas..." />
+        <select id="categoryFilter" class="filter-select">
+          <option value="">Semua Kategori</option>
+        </select>
+        <button class="btn-refresh" id="btnRefresh">↻ Perbarui</button>
+      </div>
+
+      <div id="loadingBox" class="state-box">
+        <div class="spinner"></div>
+        Mengambil data terbaru dari buku kas Masjid Al-Hidayah...
+      </div>
+
+      <div id="emptyBox" class="state-box" style="display:none;">
+        Belum ada data yang cocok dengan pencarian Anda.
+      </div>
+
+      <div class="table-wrap" id="tableWrap" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>No. Kertas</th>
+              <th>Tanggal</th>
+              <th>Nama Donatur</th>
+              <th>Kategori</th>
+              <th>Nominal</th>
+              <th>Status</th>
+              <th>Petugas</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mobile-list" id="mobileList"></div>
+    </section>
+
+    <!-- Info Program & Kontak Panitia -->
+    <section class="card">
+      <div class="hadits-box">
+        <strong>“Sedekah Hari Ini, Pahala Mengalir Tiada Henti”</strong>
+        “Jika wafat anak cucu Adam maka putuslah amalnya kecuali tiga perkara: pertama, shadaqah jariyah; kedua, ilmu yang bermanfaat; ketiga, anak shaleh yang mendoakannya.” (HR. Bukhari &amp; Muslim)
+      </div>
+
+      <div class="section-title">
+        <h2>Kontak Panitia (Klik untuk WhatsApp)</h2>
+        <span class="count-pill">1 Sertifikat = Rp 100.000</span>
+      </div>
+      <div class="contacts-grid" id="contactsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    Semoga Allah SWT menerima amal jariyah Anda dan membalasnya dengan pahala yang berlipat ganda.<br/>
+    © Panitia Pengadaan Karpet &amp; AC — Masjid Al-Hidayah Kav. Suka Damai, Batam
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwnc_N1ss2e8u363n54FBnaCMeK_Fw7KSxacPZJMvR9V2PUSTmiSItFkRIdh_Y961c2Uw/exec";
+    const TARGET_DANA = 200000000;
+
+    const CONTACTS = [
+      { name: "Abda'u (Ketua Panitia)", phone: "0859 5139 1715", wa: "6285951391715" },
+      { name: "Anwar (Ketua Masjid)", phone: "0852 6430 3871", wa: "6285264303871" },
+      { name: "Slamet", phone: "0882 7144 9427", wa: "6288271449427" },
+      { name: "Ridho", phone: "0896 1953 1294", wa: "6289619531294" },
+      { name: "Hendro", phone: "0821 7002 4682", wa: "6282170024682" },
+      { name: "Wawan", phone: "0812 6195 2669", wa: "6281261952669" },
+      { name: "M. Amin", phone: "0813 6400 9043", wa: "6281364009043" },
+      { name: "Ridho (2)", phone: "0857 6346 3881", wa: "6285763463881" },
+      { name: "Rizky", phone: "0821 7059 3457", wa: "6282170593457" }
+    ];
+
+    let allData = [];
+
+    // Tema gradien
+    const savedTheme = localStorage.getItem("alhidayah_theme") || "emerald";
+    applyTheme(savedTheme);
+    document.querySelectorAll(".theme-dot").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+    });
+    function applyTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      localStorage.setItem("alhidayah_theme", theme);
+      document.querySelectorAll(".theme-dot").forEach(d => {
+        d.classList.toggle("active", d.dataset.setTheme === theme);
+      });
+    }
+
+    // Render kontak panitia
+    const contactsGrid = document.getElementById("contactsGrid");
+    contactsGrid.innerHTML = CONTACTS.map(c => `
+      <a class="contact-chip" href="https://wa.me/${c.wa}?text=${encodeURIComponent("Assalamu'alaikum, saya ingin bertanya tentang Shodaqoh & Amal Jariyah Masjid Al-Hidayah.")}" target="_blank" rel="noopener">
+        <strong>${escapeHtml(c.name)}</strong>
+        <span>${c.phone}</span>
+      </a>
+    `).join("");
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + (Number(num) || 0).toLocaleString("id-ID");
+    }
+
+    function formatTanggal(val) {
+      if (!val) return "-";
+      const str = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(str)) {
+        const d = new Date(str);
+        if (!isNaN(d)) {
+          return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+        }
+      }
+      return str;
+    }
+
+    function normalizeRow(item) {
+      const rawNominal = item.nominal ?? item["Nominal"] ?? 0;
+      const nominalNum = Number(String(rawNominal).replace(/[^0-9.-]/g, "")) || 0;
+      return {
+        noKertas: String(item.noKertas ?? item["No. Kertas"] ?? "").trim(),
+        tanggal: item.tanggal ?? item["Tanggal"] ?? "",
+        namaDonatur: String(item.namaDonatur ?? item["Nama Donatur"] ?? item.nama ?? "").trim(),
+        kategori: String(item.kategori ?? item["Kategori"] ?? "Infaq").trim(),
+        nominal: nominalNum,
+        statusKertas: String(item.statusKertas ?? item["Status Kertas"] ?? item.status ?? "Disetorkan").trim(),
+        petugas: String(item.petugas ?? item["Petugas"] ?? "").trim(),
+        keterangan: String(item.keterangan ?? item["Keterangan"] ?? "").trim()
+      };
+    }
+
+    async function loadData() {
+      const loadingBox = document.getElementById("loadingBox");
+      const tableWrap = document.getElementById("tableWrap");
+      const mobileList = document.getElementById("mobileList");
+      const emptyBox = document.getElementById("emptyBox");
+
+      loadingBox.style.display = "block";
+      tableWrap.style.display = "none";
+      mobileList.innerHTML = "";
+      emptyBox.style.display = "none";
+
+      try {
+        const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+        const json = await res.json();
+        const rows = Array.isArray(json) ? json : (json.data || []);
+
+        allData = rows
+          .map(normalizeRow)
+          .filter(r =
