@@ -4,67 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panel Admin — Shodaqoh & Amal Jariyah Masjid Al-Hidayah</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--ac:#059669;--as:#ecfdf5;--ab:#a7f3d0;--bg:#f0fdf7;--tx:#0f172a;--mt:#64748b;--bd:#e2e8f0}
-body[data-theme=ocean]{--g1:#1e3a8a;--g2:#2563eb;--g3:#38bdf8;--ac:#2563eb;--as:#eff6ff;--ab:#bfdbfe;--bg:#f0f7ff}
-body[data-theme=sunset]{--g1:#7c2d12;--g2:#ea580c;--g3:#fb923c;--ac:#ea580c;--as:#fff7ed;--ab:#fed7aa;--bg:#fffaf5}
-body[data-theme=lavender]{--g1:#4c1d95;--g2:#7c3aed;--g3:#a78bfa;--ac:#7c3aed;--as:#f5f3ff;--ab:#ddd6fe;--bg:#faf8ff}
-body[data-theme=rose]{--g1:#881337;--g2:#e11d48;--g3:#fb7185;--ac:#e11d48;--as:#fff1f2;--ab:#fecdd3;--bg:#fff7f8}
-body[data-theme=midnight]{--g1:#0f172a;--g2:#334155;--g3:#64748b;--ac:#334155;--as:#f1f5f9;--ab:#cbd5e1;--bg:#f8fafc}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);padding-bottom:44px}
-#pinScreen{position:fixed;inset:0;z-index:99;background:linear-gradient(135deg,var(--g1),var(--g2),var(--g3));display:flex;align-items:center;justify-content:center;padding:18px}
-.pcard{background:#fff;width:100%;max-width:350px;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 24px 48px rgba(0,0,0,.28)}
-.pcard h1{font-size:19px;font-weight:800;margin-bottom:4px}.pcard p{font-size:13px;color:var(--mt);margin-bottom:18px}
-.pinIn{width:100%;text-align:center;font:800 26px inherit;letter-spacing:12px;padding:11px;border:2px solid var(--bd);border-radius:13px;outline:none;margin-bottom:10px}
-.pinIn:focus{border-color:var(--ac)}
-.perr{color:#dc2626;font-size:13px;font-weight:600;min-height:19px;margin-bottom:9px}
-.btnP{width:100%;padding:11px 15px;border:none;border-radius:11px;background:linear-gradient(135deg,var(--g2),var(--g3));color:#fff;font:700 14px inherit;cursor:pointer}
-.btnP:disabled{opacity:.6}
-.btnS{padding:9px 13px;border:1.5px solid var(--bd);border-radius:11px;background:#fff;color:var(--tx);font:700 13px inherit;cursor:pointer}
+:root{--g1:#064e3b;--g2:#047857;--g3:#10b981;--ac:#047857;--as:rgba(16,185,129,.11);--ab:rgba(16,185,129,.28);--bg:#edf7f3;--tx:#0f172a;--mt:#526071;--bd:rgba(255,255,255,.72)}
+body[data-theme=ocean]{--g1:#172554;--g2:#1d4ed8;--g3:#38bdf8;--ac:#1d4ed8;--as:rgba(37,99,235,.10);--ab:rgba(56,189,248,.32);--bg:#eef5ff}
+body[data-theme=sunset]{--g1:#7c2d12;--g2:#ea580c;--g3:#fb923c;--ac:#c2410c;--as:rgba(234,88,12,.10);--ab:rgba(251,146,60,.34);--bg:#fff6ef}
+body[data-theme=lavender]{--g1:#3b0764;--g2:#6d28d9;--g3:#a78bfa;--ac:#6d28d9;--as:rgba(124,58,237,.10);--ab:rgba(167,139,250,.34);--bg:#f5f2ff}
+body[data-theme=rose]{--g1:#881337;--g2:#be123c;--g3:#fb7185;--ac:#be123c;--as:rgba(225,29,72,.10);--ab:rgba(251,113,133,.32);--bg:#fff2f5}
+body[data-theme=midnight]{--g1:#0f172a;--g2:#334155;--g3:#64748b;--ac:#1e293b;--as:rgba(51,65,85,.10);--ab:rgba(100,116,139,.30);--bg:#eff3f8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{position:relative;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:46px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 16%,var(--g3),transparent 52%),radial-gradient(circle at 88% 14%,var(--g2),transparent 48%),radial-gradient(circle at 80% 82%,var(--g3),transparent 54%),radial-gradient(circle at 14% 88%,var(--g2),transparent 52%);opacity:.18}
+input,select,button{font-family:inherit}
+#pinScreen{position:fixed;inset:0;z-index:99;background:linear-gradient(145deg,var(--g1),var(--g2),var(--g3));display:flex;align-items:center;justify-content:center;padding:18px}
+.pcard{background:rgba(255,255,255,.84);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.78);width:100%;max-width:355px;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 28px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.95)}
+.pcard h1{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}.pcard p{font-size:13.5px;color:var(--mt);margin-bottom:18px}
+.pinIn{width:100%;text-align:center;font-size:26px;font-weight:700;letter-spacing:12px;padding:12px;border:1.5px solid rgba(15,23,42,.12);border-radius:16px;background:rgba(255,255,255,.88);outline:none;margin-bottom:10px}
+.pinIn:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--as)}
+.perr{color:#dc2626;font-size:13px;font-weight:700;min-height:19px;margin-bottom:8px}
+.btnP{width:100%;padding:12px 16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--g2),var(--g3));color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px -10px var(--g2),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .18s ease,opacity .18s ease}
+.btnP:active{transform:scale(.98)}.btnP:disabled{opacity:.6}
+.btnS{padding:10px 14px;border:1px solid rgba(15,23,42,.12);border-radius:14px;background:rgba(255,255,255,.78);color:var(--tx);font-size:13.5px;font-weight:700;cursor:pointer;transition:background .18s ease}
+.btnS:hover{background:#fff}
 #app{display:none}
-.hero{background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:#fff;padding:20px 15px 60px;border-radius:0 0 26px 26px}
-.wrap{max-width:1040px;margin:0 auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:12px}
-.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700}
-.tacts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.themes{display:flex;gap:6px;background:rgba(255,255,255,.16);padding:5px 8px;border-radius:99px}
-.dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.8);cursor:pointer}
-.dot.active{transform:scale(1.2);border-color:#fff}
-.btnG{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 11px;border-radius:9px;font:700 12px inherit;cursor:pointer}
-.hero h1{font-size:clamp(19px,3.8vw,27px);font-weight:800}.hero p{font-size:13px;opacity:.9;margin-top:3px}
-.main{max-width:1040px;margin:-42px auto 0;padding:0 14px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:18px;box-shadow:0 10px 26px -10px rgba(15,23,42,.13);padding:18px;margin-bottom:16px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--g1),var(--g2) 55%,var(--g3));color:#fff;padding:16px 15px 72px;border-radius:0 0 34px 34px;text-align:center;box-shadow:0 18px 46px -18px rgba(15,23,42,.38)}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:95%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.24),transparent 62%);pointer-events:none}
+.wrap{position:relative;max-width:1060px;margin:0 auto}
+.topbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.themes{display:inline-flex;gap:7px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);padding:6px 10px;border-radius:99px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.8);cursor:pointer;transition:transform .2s ease}
+.dot.active{transform:scale(1.22);border-color:#fff}
+.btnG{background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border:1px solid rgba(255,255,255,.32);padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:700;cursor:pointer}
+.hero h1{font-size:clamp(22px,4.2vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.2;margin-bottom:6px}
+.hero .sub{font-size:13.5px;opacity:.94;margin-bottom:13px}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);padding:5px 13px;border-radius:99px;font-size:12px;font-weight:600}
+.badge-org{background:rgba(255,255,255,.92);color:var(--g1);border-color:#fff;font-weight:700}
+.main{position:relative;max-width:1060px;margin:-46px auto 0;padding:0 14px}
+.card{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--bd);border-radius:24px;box-shadow:0 16px 40px -18px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.92);padding:20px;margin-bottom:16px}
 .srow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sbox{background:var(--as);border:1px solid var(--ab);border-radius:13px;padding:11px 13px}
-.sbox small{display:block;font-size:11px;font-weight:700;color:var(--mt);text-transform:uppercase}
-.sbox strong{font-size:clamp(16px,3vw,21px);font-weight:800;color:var(--ac)}
+.sbox{background:var(--as);border:1px solid var(--ab);border-radius:16px;padding:12px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.sbox small{display:block;font-size:11px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.04em}
+.sbox strong{font-size:clamp(16.5px,3vw,22px);font-weight:800;color:var(--ac);letter-spacing:-.015em}
 .chead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:14px}
-.chead h2{font-size:16.5px;font-weight:800}
+.chead h2{font-size:17.5px;font-weight:800;letter-spacing:-.015em}
 .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.fld{display:flex;flex-direction:column;gap:4px}
-.fld label{font-size:12px;font-weight:700;color:#334155}
-.fld input,.fld select{padding:10px 11px;border:1.5px solid var(--bd);border-radius:10px;font:14px inherit;outline:none;background:#fff}
-.fld input:focus,.fld select:focus{border-color:var(--ac)}
-.qnoms{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
-.qchip{padding:4px 9px;border-radius:7px;border:1px solid var(--ab);background:var(--as);color:var(--ac);font:700 12px inherit;cursor:pointer}
-.facts{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.facts .btnP{flex:1 1 190px}
-.srch{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;font:14px inherit;outline:none;margin-bottom:13px}
-.twrap{overflow-x:auto}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:12.5px;font-weight:700;color:#334155}
+.fld input,.fld select{padding:11px 13px;border:1px solid rgba(15,23,42,.12);border-radius:14px;font-size:14.5px;outline:none;background:rgba(255,255,255,.82);transition:all .2s ease}
+.fld input:focus,.fld select:focus{background:#fff;border-color:var(--ac);box-shadow:0 0 0 3px var(--as)}
+.fld input[readonly]{background:rgba(15,23,42,.06);color:#475569;font-weight:700;cursor:not-allowed}
+.hint{font-size:11.5px;color:var(--mt)}
+.qnoms{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.qchip{padding:5px 10px;border-radius:99px;border:1px solid var(--ab);background:var(--as);color:var(--ac);font-size:12px;font-weight:700;cursor:pointer}
+.facts{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.facts .btnP{flex:1 1 200px}
+.srch{width:100%;padding:11px 14px;border:1px solid rgba(15,23,42,.12);border-radius:14px;font-size:14.5px;background:rgba(255,255,255,.8);outline:none;margin-bottom:13px}
+.srch:focus{background:#fff;border-color:var(--ac);box-shadow:0 0 0 3px var(--as)}
+.twrap{overflow-x:auto;border-radius:16px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;padding:9px;background:#f8fafc;color:var(--mt);font-size:11.5px;text-transform:uppercase;border-bottom:1.5px solid var(--bd);white-space:nowrap}
-td{padding:10px 9px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
-.no{background:#f1f5f9;color:#334155;font-weight:700;font-size:12px;padding:3px 8px;border-radius:7px;display:inline-block}
-.st{background:var(--as);color:var(--ac);font-weight:700;font-size:11px;padding:3px 8px;border-radius:99px;display:inline-block}
+th{text-align:left;padding:10px 8px;background:rgba(255,255,255,.55);color:var(--mt);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid rgba(15,23,42,.08);white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid rgba(15,23,42,.05);vertical-align:middle}
+.no{background:rgba(15,23,42,.06);color:#1e293b;font-weight:700;font-size:12px;padding:3px 8px;border-radius:8px;display:inline-block}
+.st{background:var(--as);color:var(--ac);border:1px solid var(--ab);font-weight:700;font-size:11px;padding:3px 9px;border-radius:99px;display:inline-block}
 .abtn{display:flex;gap:6px}
-.bsm{padding:6px 10px;border-radius:8px;border:none;font:700 12px inherit;cursor:pointer}
-.bed{background:#fef3c7;color:#b45309}.bdl{background:#fef2f2;color:#dc2626}
+.bsm{padding:6px 11px;border-radius:10px;border:none;font-size:12px;font-weight:700;cursor:pointer}
+.bed{background:rgba(245,158,11,.16);color:#b45309}.bdl{background:rgba(239,68,68,.14);color:#b91c1c}
 .mlist{display:none}
-.icard{border:1px solid var(--bd);border-radius:13px;padding:12px;margin-bottom:9px}
+.icard{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.85);border-radius:16px;padding:13px;margin-bottom:10px;box-shadow:0 6px 18px -12px rgba(15,23,42,.16)}
 .itop{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
-.imeta{font-size:12px;color:var(--mt);display:flex;flex-wrap:wrap;gap:5px 11px;margin:6px 0 9px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:600;transition:transform .3s;z-index:200;white-space:nowrap}
+.imeta{font-size:12.5px;color:var(--mt);display:flex;flex-wrap:wrap;gap:5px 11px;margin:6px 0 9px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:rgba(15,23,42,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;transition:transform .3s cubic-bezier(.22,1,.36,1);z-index:200;white-space:nowrap}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:680px){.srow,.fgrid{grid-template-columns:1fr}.twrap{display:none}.mlist{display:block}}
 </style>
@@ -73,7 +81,7 @@ td{padding:10px 9px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
 <div id="pinScreen"><div class="pcard">
   <div style="font-size:34px;margin-bottom:6px">🔐</div>
   <h1>Panel Admin Panitia</h1>
-  <p>Gerakan Shodaqoh &amp; Amal Jariyah<br>Masjid Al-Hidayah</p>
+  <p>Gerakan Shodaqoh &amp; Amal Jariyah<br>Masjid Al-Hidayah • Pemuda Pemudi RT 003</p>
   <form id="pinForm">
     <input type="password" inputmode="numeric" maxlength="6" id="pinIn" class="pinIn" placeholder="••••" autofocus required>
     <div class="perr" id="perr"></div>
@@ -84,22 +92,23 @@ td{padding:10px 9px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
 <div id="app">
   <header class="hero"><div class="wrap">
     <div class="topbar">
-      <div class="badge">⚙️ Panel Admin Panitia</div>
-      <div class="tacts">
-        <div class="themes">
-          <button class="dot active" data-t="emerald" style="background:linear-gradient(135deg,#065f46,#10b981)"></button>
-          <button class="dot" data-t="ocean" style="background:linear-gradient(135deg,#1e3a8a,#38bdf8)"></button>
-          <button class="dot" data-t="sunset" style="background:linear-gradient(135deg,#9a3412,#fb923c)"></button>
-          <button class="dot" data-t="lavender" style="background:linear-gradient(135deg,#4c1d95,#a78bfa)"></button>
-          <button class="dot" data-t="rose" style="background:linear-gradient(135deg,#881337,#fb7185)"></button>
-          <button class="dot" data-t="midnight" style="background:linear-gradient(135deg,#0f172a,#64748b)"></button>
-        </div>
-        <button class="btnG" id="copyWA">📋 Rekap WA</button>
-        <button class="btnG" id="logout">🔒 Kunci</button>
+      <div class="themes" aria-label="Pilih tema warna">
+        <button class="dot active" data-t="emerald" style="background:linear-gradient(135deg,#065f46,#10b981)"></button>
+        <button class="dot" data-t="ocean" style="background:linear-gradient(135deg,#1e3a8a,#38bdf8)"></button>
+        <button class="dot" data-t="sunset" style="background:linear-gradient(135deg,#9a3412,#fb923c)"></button>
+        <button class="dot" data-t="lavender" style="background:linear-gradient(135deg,#4c1d95,#a78bfa)"></button>
+        <button class="dot" data-t="rose" style="background:linear-gradient(135deg,#881337,#fb7185)"></button>
+        <button class="dot" data-t="midnight" style="background:linear-gradient(135deg,#0f172a,#64748b)"></button>
       </div>
+      <button class="btnG" id="copyWA">Rekap WA</button>
+      <button class="btnG" id="logout">Kunci</button>
     </div>
     <h1>Masjid Al-Hidayah — Kelola Donasi</h1>
-    <p>Pengadaan Karpet &amp; Pendingin Ruangan (AC) • Sinkron Otomatis ke Google Sheets</p>
+    <p class="sub">Program Pengadaan Karpet &amp; Pendingin Ruangan (AC) • Kav. Suka Damai RT 03/RW 06, Batam</p>
+    <div class="badges">
+      <span class="badge">Panel Admin Resmi</span>
+      <span class="badge badge-org">Dikelola oleh Pemuda Pemudi RT 003</span>
+    </div>
   </div></header>
 
   <main class="main">
@@ -110,17 +119,21 @@ td{padding:10px 9px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
     </div></section>
 
     <section class="card" id="fCard">
-      <div class="chead"><h2 id="fTitle">➕ Input Donasi Baru</h2><button type="button" class="btnS" id="bCancel" style="display:none">Batal Edit</button></div>
+      <div class="chead"><h2 id="fTitle">Input Donasi Baru</h2><button type="button" class="btnS" id="bCancel" style="display:none">Batal Edit</button></div>
       <form id="dForm">
         <input type="hidden" id="eRow">
         <div class="fgrid">
-          <div class="fld"><label>No. Kertas / Sertifikat</label><input id="noKertas" placeholder="FR-001" required></div>
+          <div class="fld">
+            <label>No. Kertas / Sertifikat (Otomatis)</label>
+            <input id="noKertas" value="FR-0001 (Otomatis)" readonly>
+            <span class="hint">Diisi otomatis oleh server saat disimpan (anti-tabrakan antar admin).</span>
+          </div>
           <div class="fld"><label>Tanggal</label><input type="date" id="tanggal" required></div>
           <div class="fld"><label>Nama Donatur</label><input id="namaDonatur" placeholder="Nama lengkap / Hamba Allah" required></div>
-          <div class="fld"><label>Kategori</label><input id="kategori" list="kList" value="Infaq" required>
-            <datalist id="kList"><option value="Infaq"><option value="Shodaqoh Karpet & AC"><option value="Amal Jariyah"><option value="Zakat"></datalist>
-          </div>
-          <div class="fld"><label>Nominal (Rp)</label><input type="number" id="nominal" min="0" step="1000" value="100000" required>
+          <div class="fld"><label>Alamat</label><input id="alamat" placeholder="Misal: Kav. Suka Damai RT 03 / Blok ..."></div>
+          <div class="fld">
+            <label>Nominal (Rp)</label>
+            <input type="text" inputmode="numeric" id="nominal" value="100.000" placeholder="100.000" required>
             <div class="qnoms">
               <button type="button" class="qchip" data-n="50000">50rb</button>
               <button type="button" class="qchip" data-n="100000">100rb</button>
@@ -133,23 +146,23 @@ td{padding:10px 9px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
             <select id="statusKertas"><option value="Disetorkan" selected>Disetorkan</option><option value="Beredar">Beredar</option><option value="Tersedia">Tersedia</option><option value="Batal / Rusak">Batal / Rusak</option></select>
           </div>
           <div class="fld"><label>Petugas</label><input id="petugas" list="pList" placeholder="Pilih / ketik petugas">
-            <datalist id="pList"><option value="Abda'u"><option value="Anwar"><option value="Slamet"><option value="Ridho"><option value="Hendro"><option value="Wawan"><option value="M. Amin"><option value="Rizky"></datalist>
+            <datalist id="pList"><option value="Abda'u"><option value="Anwar"><option value="Ridho"><option value="Slamet"><option value="Hendro"><option value="Wawan"><option value="M. Amin"><option value="Rizky"></datalist>
           </div>
           <div class="fld"><label>Keterangan (Opsional)</label><input id="keterangan" placeholder="Misal: Tunai / Transfer / 2 Sertifikat"></div>
         </div>
         <div class="facts">
-          <button type="submit" class="btnP" id="bSub">💾 Simpan ke Google Sheets</button>
+          <button type="submit" class="btnP" id="bSub">Simpan &amp; Publikasikan</button>
           <button type="button" class="btnS" id="bRes">Reset</button>
         </div>
       </form>
     </section>
 
     <section class="card">
-      <div class="chead"><h2>📄 Data Tersimpan</h2><button class="btnS" id="bRef">↻ Muat Ulang</button></div>
-      <input id="q" class="srch" placeholder="Cari nama donatur, no. kertas, petugas...">
-      <div id="load" style="text-align:center;padding:24px;color:#64748b;font-size:14px">Memuat data dari Google Sheets...</div>
+      <div class="chead"><h2>Data Tersimpan</h2><button class="btnS" id="bRef">↻ Muat Ulang</button></div>
+      <input id="q" class="srch" placeholder="Cari nama donatur, alamat, no. kertas, petugas...">
+      <div id="load" style="text-align:center;padding:24px;color:#526071;font-size:14.5px">Memuat data...</div>
       <div class="twrap" id="tw" style="display:none">
-        <table><thead><tr><th>No. Kertas</th><th>Tanggal</th><th>Nama Donatur</th><th>Kategori</th><th>Nominal</th><th>Status</th><th>Petugas</th><th>Aksi</th></tr></thead><tbody id="tb"></tbody></table>
+        <table><thead><tr><th>No. Kertas</th><th>Tanggal</th><th>Nama Donatur</th><th>Alamat</th><th>Nominal</th><th>Status</th><th>Petugas</th><th>Aksi</th></tr></thead><tbody id="tb"></tbody></table>
       </div>
       <div class="mlist" id="ml"></div>
     </section>
@@ -163,14 +176,18 @@ const PIN="0896", TARGET=200000000;
 let data=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const rp=n=>"Rp "+(Number(n)||0).toLocaleString("id-ID");
+const fmtNum=v=>{const d=String(v??"").replace(/\D/g,"").replace(/^0+(?=\d)/,"");return d.replace(/\B(?=(\d{3})+(?!\d))/g,".")};
+const parseNum=v=>Number(String(v??"").replace(/\D/g,""))||0;
+const rp=n=>"Rp "+fmtNum(Number(n)||0);
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const toDate=v=>{if(!v)return today();const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const d=new Date(s);return isNaN(d)?today():`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
-const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("show"),2800)};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("show"),3200)};
 
 const setTheme=t=>{document.body.dataset.theme=t;localStorage.setItem("ah_t",t);document.querySelectorAll(".dot").forEach(b=>b.classList.toggle("active",b.dataset.t===t))};
 setTheme(localStorage.getItem("ah_t")||"emerald");
 document.querySelectorAll(".dot").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+
+$("nominal").oninput=e=>{e.target.value=fmtNum(e.target.value)};
 
 function unlock(){$("pinScreen").style.display="none";$("app").style.display="block";$("tanggal").value=today();load()}
 if(sessionStorage.getItem("ah_ok")==="1")unlock();
@@ -178,10 +195,9 @@ $("pinForm").onsubmit=e=>{e.preventDefault();if($("pinIn").value.trim()===PIN){s
 $("logout").onclick=()=>{sessionStorage.removeItem("ah_ok");location.reload()};
 
 function nextNo(){
-  if(!data.length)return"FR-001";
-  let mx=0,pre="FR-",pad=3;
-  data.forEach(d=>{const m=String(d.no||"").match(/^([A-Za-z-]*)(\d+)$/);if(m){const n=parseInt(m[2],10);if(n>=mx){mx=n;pre=m[1];pad=Math.max(m[2].length,3)}}});
-  return pre+String(mx+1).padStart(pad,"0");
+  let mx=0;
+  data.forEach(d=>{const m=String(d.no||"").match(/(\d+)$/);if(m){const n=parseInt(m[1],10);if(n>mx)mx=n}});
+  return"FR-"+String(mx+1).padStart(4,"0");
 }
 
 const norm=(r,i)=>({
@@ -189,7 +205,7 @@ const norm=(r,i)=>({
   no:String(r.noKertas??r["No. Kertas"]??"").trim(),
   tg:toDate(r.tanggal??r["Tanggal"]??""),
   nm:String(r.namaDonatur??r["Nama Donatur"]??r.nama??"").trim(),
-  kt:String(r.kategori??r["Kategori"]??"Infaq").trim(),
+  al:String(r.alamat??r["Alamat"]??"").trim(),
   nom:Number(String(r.nominal??r["Nominal"]??0).replace(/[^0-9.-]/g,""))||0,
   st:String(r.statusKertas??r["Status Kertas"]??r.status??"Disetorkan").trim(),
   pt:String(r.petugas??r["Petugas"]??"").trim(),
@@ -197,7 +213,7 @@ const norm=(r,i)=>({
 });
 
 async function load(){
-  $("load").style.display="block";$("load").textContent="Memuat data dari Google Sheets...";
+  $("load").style.display="block";$("load").textContent="Memuat data...";
   try{
     const res=await fetch(URL_API+"?t="+Date.now());
     const j=await res.json();
@@ -206,40 +222,45 @@ async function load(){
     const tot=data.reduce((a,b)=>a+b.nom,0), p=Math.min(tot/TARGET*100,100);
     $("sTot").textContent=rp(tot);$("sCnt").textContent=data.length.toLocaleString("id-ID");$("sPct").textContent=p.toFixed(2).replace(".",",")+"%";
     render();
-    if(!$("eRow").value)$("noKertas").value=nextNo();
+    if(!$("eRow").value)$("noKertas").value=nextNo()+" (Otomatis)";
   }catch(e){$("load").textContent="Gagal memuat data. Tekan Muat Ulang."}
 }
 
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  const list=[...data].reverse().filter(d=>!q||d.nm.toLowerCase().includes(q)||d.no.toLowerCase().includes(q)||d.pt.toLowerCase().includes(q)||d.ke.toLowerCase().includes(q));
+  const list=[...data].reverse().filter(d=>!q||d.nm.toLowerCase().includes(q)||d.al.toLowerCase().includes(q)||d.no.toLowerCase().includes(q)||d.pt.toLowerCase().includes(q)||d.ke.toLowerCase().includes(q));
   if(!list.length){$("load").style.display="block";$("load").textContent="Belum ada data donasi.";$("tw").style.display="none";$("ml").innerHTML="";return}
   $("load").style.display="none";$("tw").style.display="";
-  $("tb").innerHTML=list.map(d=>`<tr><td><span class="no">${esc(d.no)}</span></td><td>${esc(d.tg)}</td><td><b>${esc(d.nm)}</b>${d.ke?`<div style="font-size:11.5px;color:#64748b">${esc(d.ke)}</div>`:""}</td><td>${esc(d.kt)}</td><td style="font-weight:800;color:var(--ac);white-space:nowrap">${rp(d.nom)}</td><td><span class="st">${esc(d.st)}</span></td><td>${esc(d.pt||"-")}</td><td><div class="abtn"><button class="bsm bed" onclick="edItem(${d.row})">Edit</button><button class="bsm bdl" onclick="dlItem(${d.row})">Hapus</button></div></td></tr>`).join("");
-  $("ml").innerHTML=list.map(d=>`<div class="icard"><div class="itop"><div><span class="no">${esc(d.no)}</span><div style="font-weight:800;margin-top:3px">${esc(d.nm)}</div></div><div style="text-align:right"><div style="font-weight:800;color:var(--ac)">${rp(d.nom)}</div><span class="st">${esc(d.st)}</span></div></div>${d.ke?`<div style="font-size:12px;color:#475569">${esc(d.ke)}</div>`:""}<div class="imeta"><span>📅 ${esc(d.tg)}</span><span>🏷️ ${esc(d.kt)}</span>${d.pt?`<span>👤 ${esc(d.pt)}</span>`:""}</div><div class="abtn"><button class="bsm bed" onclick="edItem(${d.row})">✏️ Edit</button><button class="bsm bdl" onclick="dlItem(${d.row})">🗑️ Hapus</button></div></div>`).join("");
+  $("tb").innerHTML=list.map(d=>`<tr><td><span class="no">${esc(d.no)}</span></td><td>${esc(d.tg)}</td><td><b>${esc(d.nm)}</b>${d.ke?`<div style="font-size:12px;color:#526071">${esc(d.ke)}</div>`:""}</td><td>${esc(d.al||"-")}</td><td style="font-weight:800;color:var(--ac);white-space:nowrap">${rp(d.nom)}</td><td><span class="st">${esc(d.st)}</span></td><td>${esc(d.pt||"-")}</td><td><div class="abtn"><button class="bsm bed" onclick="edItem(${d.row})">Edit</button><button class="bsm bdl" onclick="dlItem(${d.row})">Hapus</button></div></td></tr>`).join("");
+  $("ml").innerHTML=list.map(d=>`<div class="icard"><div class="itop"><div><span class="no">${esc(d.no)}</span><div style="font-weight:700;margin-top:4px">${esc(d.nm)}</div></div><div style="text-align:right"><div style="font-weight:800;color:var(--ac)">${rp(d.nom)}</div><span class="st">${esc(d.st)}</span></div></div>${d.al?`<div style="font-size:12.5px;color:#334155">Alamat: ${esc(d.al)}</div>`:""}${d.ke?`<div style="font-size:12.5px;color:#526071">${esc(d.ke)}</div>`:""}<div class="imeta"><span>${esc(d.tg)}</span>${d.pt?`<span>• Petugas: ${esc(d.pt)}</span>`:""}</div><div class="abtn"><button class="bsm bed" onclick="edItem(${d.row})">Edit</button><button class="bsm bdl" onclick="dlItem(${d.row})">Hapus</button></div></div>`).join("");
 }
 
 async function send(pl){
   const res=await fetch(URL_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(pl)});
   const txt=await res.text();
-  try{const j=JSON.parse(txt);if(j.status==="error")throw new Error(j.message||"Error server")}catch(e){if(!res.ok)throw e}
+  let j={};
+  try{j=JSON.parse(txt);if(j.status==="error")throw new Error(j.message||"Error server")}catch(e){if(!res.ok)throw e}
+  return j;
 }
 
 $("dForm").onsubmit=async e=>{
   e.preventDefault();
   const er=$("eRow").value, isEd=Boolean(er), b=$("bSub");
-  const pl={action:isEd?"edit":"add",row:isEd?Number(er):undefined,noKertas:$("noKertas").value.trim(),tanggal:$("tanggal").value,namaDonatur:$("namaDonatur").value.trim(),kategori:$("kategori").value.trim()||"Infaq",nominal:Number($("nominal").value)||0,statusKertas:$("statusKertas").value,petugas:$("petugas").value.trim(),keterangan:$("keterangan").value.trim()};
+  const pl={action:isEd?"edit":"add",row:isEd?Number(er):undefined,noKertas:isEd?$("noKertas").value.trim():"",tanggal:$("tanggal").value,namaDonatur:$("namaDonatur").value.trim(),alamat:$("alamat").value.trim(),nominal:parseNum($("nominal").value),statusKertas:$("statusKertas").value,petugas:$("petugas").value.trim(),keterangan:$("keterangan").value.trim()};
   b.disabled=true;b.textContent="Menyimpan...";
-  try{await send(pl);toast(isEd?"✅ Data diperbarui!":"✅ Donasi tersimpan!");resetF();await load()}
-  catch(err){alert("Gagal menyimpan: "+err.message)}
-  finally{b.disabled=false;b.textContent="💾 Simpan ke Google Sheets"}
+  try{
+    const r=await send(pl);
+    toast(isEd?"Data berhasil diperbarui!":"Tersimpan! No. Kertas: "+(r.noKertas||nextNo()));
+    resetF();await load();
+  }catch(err){alert("Gagal menyimpan: "+err.message)}
+  finally{b.disabled=false;b.textContent=$("eRow").value?"Simpan Perubahan":"Simpan & Publikasikan"}
 };
 
 window.edItem=row=>{
   const d=data.find(x=>x.row===row);if(!d)return;
-  $("eRow").value=d.row;$("noKertas").value=d.no;$("tanggal").value=d.tg;$("namaDonatur").value=d.nm;
-  $("kategori").value=d.kt;$("nominal").value=d.nom;$("statusKertas").value=d.st;$("petugas").value=d.pt;$("keterangan").value=d.ke;
-  $("fTitle").textContent="✏️ Edit Data: "+d.no;$("bSub").textContent="💾 Simpan Perubahan";$("bCancel").style.display="inline-block";
+  $("eRow").value=d.row;$("noKertas").value=d.no;$("tanggal").value=d.tg;$("namaDonatur").value=d.nm;$("alamat").value=d.al;
+  $("nominal").value=fmtNum(d.nom);$("statusKertas").value=d.st;$("petugas").value=d.pt;$("keterangan").value=d.ke;
+  $("fTitle").textContent="Edit Data: "+d.no;$("bSub").textContent="Simpan Perubahan";$("bCancel").style.display="inline-block";
   $("fCard").scrollIntoView({behavior:"smooth"});
 };
 
@@ -247,22 +268,22 @@ window.dlItem=async row=>{
   const d=data.find(x=>x.row===row);
   if(!confirm(`Hapus data donatur "${d?d.nm:row}"?`))return;
   toast("Menghapus...");
-  try{await send({action:"delete",row});toast("🗑️ Data dihapus.");await load()}
+  try{await send({action:"delete",row});toast("Data berhasil dihapus.");await load()}
   catch(err){alert("Gagal menghapus: "+err.message)}
 };
 
 function resetF(){
-  $("dForm").reset();$("eRow").value="";$("kategori").value="Infaq";$("nominal").value="100000";$("statusKertas").value="Disetorkan";
-  $("fTitle").textContent="➕ Input Donasi Baru";$("bSub").textContent="💾 Simpan ke Google Sheets";$("bCancel").style.display="none";
-  $("tanggal").value=today();$("noKertas").value=nextNo();
+  $("dForm").reset();$("eRow").value="";$("nominal").value="100.000";$("statusKertas").value="Disetorkan";
+  $("fTitle").textContent="Input Donasi Baru";$("bSub").textContent="Simpan & Publikasikan";$("bCancel").style.display="none";
+  $("tanggal").value=today();$("noKertas").value=nextNo()+" (Otomatis)";
 }
 
 $("bCancel").onclick=resetF;$("bRes").onclick=resetF;$("bRef").onclick=load;$("q").oninput=render;
-document.querySelectorAll(".qchip").forEach(c=>c.onclick=()=>$("nominal").value=c.dataset.n);
+document.querySelectorAll(".qchip").forEach(c=>c.onclick=()=>$("nominal").value=fmtNum(c.dataset.n));
 $("copyWA").onclick=async()=>{
   const tot=data.reduce((a,b)=>a+b.nom,0), p=(tot/TARGET*100).toFixed(2).replace(".",",");
-  const txt=`*REKAP GERAKAN SHODAQOH & AMAL JARIYAH*\n*MASJID AL-HIDAYAH — KAV. SUKA DAMAI*\n_Program Pengadaan Karpet & AC_\n\n💰 Total Terkumpul: *${rp(tot)}*\n🎯 Target: Rp 200.000.000 (${p}%)\n📄 Jumlah Transaksi: ${data.length} donatur\n🎟️ Setara: ${Math.floor(tot/100000)} / 2.000 sertifikat\n\n_Jazakumullahu khairan katsiran._`;
-  try{await navigator.clipboard.writeText(txt);toast("📋 Rekap WA disalin!")}catch{prompt("Salin rekap WA:",txt)}
+  const txt=`*REKAP GERAKAN SHODAQOH & AMAL JARIYAH*\n*MASJID AL-HIDAYAH — KAV. SUKA DAMAI*\n_Program Pengadaan Karpet & AC_\n\nTotal Terkumpul: *${rp(tot)}*\nTarget: Rp 200.000.000 (${p}%)\nJumlah Transaksi: ${data.length} donatur\nSetara: ${Math.floor(tot/100000)} / 2.000 sertifikat\n\n_Dikelola oleh Pemuda Pemudi RT 003._`;
+  try{await navigator.clipboard.writeText(txt);toast("Rekap WA berhasil disalin!")}catch{prompt("Salin rekap WA:",txt)}
 };
 </script>
 </body>
