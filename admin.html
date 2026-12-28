@@ -236,4 +236,55 @@ function render(){
 }
 
 async function send(pl){
-  c
+  const res=await fetch(URL_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(pl)});
+  const txt=await res.text();
+  let j={};
+  try{j=JSON.parse(txt)}catch(e){if(!res.ok)throw e;return j}
+  if(j.status==="error")throw new Error(j.message||"Error server");
+  return j;
+}
+
+$("dForm").onsubmit=async e=>{
+  e.preventDefault();
+  const er=$("eRow").value, isEd=Boolean(er), b=$("bSub");
+  const pl={action:isEd?"edit":"add",row:isEd?Number(er):undefined,noKertas:isEd?$("noKertas").value.trim():"",tanggal:$("tanggal").value,namaDonatur:$("namaDonatur").value.trim(),alamat:$("alamat").value.trim(),nominal:parseNum($("nominal").value),statusKertas:$("statusKertas").value,petugas:$("petugas").value.trim(),keterangan:$("keterangan").value.trim()};
+  b.disabled=true;b.textContent="Menyimpan...";
+  try{
+    const r=await send(pl);
+    toast(isEd?"Data berhasil diperbarui!":"Tersimpan! No. Kertas: "+(r.noKertas||nextNo()));
+    resetF();await load();
+  }catch(err){alert("Gagal menyimpan: "+err.message)}
+  finally{b.disabled=false;b.textContent=$("eRow").value?"Simpan Perubahan":"Simpan & Publikasikan"}
+};
+
+window.edItem=row=>{
+  const d=data.find(x=>x.row===row);if(!d)return;
+  $("eRow").value=d.row;$("noKertas").value=d.no;$("tanggal").value=d.tg;$("namaDonatur").value=d.nm;$("alamat").value=d.al;
+  $("nominal").value=fmtNum(d.nom);$("statusKertas").value=d.st;$("petugas").value=d.pt;$("keterangan").value=d.ke;
+  $("fTitle").textContent="Edit Data: "+d.no;$("bSub").textContent="Simpan Perubahan";$("bCancel").style.display="inline-block";
+  $("fCard").scrollIntoView({behavior:"smooth"});
+};
+
+window.dlItem=async row=>{
+  const d=data.find(x=>x.row===row);
+  if(!confirm(`Hapus data donatur "${d?d.nm:row}"?`))return;
+  toast("Menghapus...");
+  try{await send({action:"delete",row});toast("Data berhasil dihapus.");await load()}
+  catch(err){alert("Gagal menghapus: "+err.message)}
+};
+
+function resetF(){
+  $("dForm").reset();$("eRow").value="";$("nominal").value="100.000";$("statusKertas").value="Disetorkan";
+  $("fTitle").textContent="Input Donasi Baru";$("bSub").textContent="Simpan & Publikasikan";$("bCancel").style.display="none";
+  $("tanggal").value=today();$("noKertas").value=nextNo()+" (Otomatis)";
+}
+$("bCancel").onclick=resetF;$("bRes").onclick=resetF;$("bRef").onclick=load;$("q").oninput=render;
+document.querySelectorAll(".qchip").forEach(c=>c.onclick=()=>$("nominal").value=fmtNum(c.dataset.n));
+$("copyWA").onclick=async()=>{
+  const tot=data.reduce((a,b)=>a+b.nom,0), p=(tot/TARGET*100).toFixed(2).replace(".",",");
+  const txt=`*REKAP GERAKAN SHODAQOH & AMAL JARIYAH*\n*MASJID AL-HIDAYAH — KAVLING SUKA DAMAI*\n_Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam, Kepulauan Riau 29437_\n_Program Pengadaan Karpet & AC_\n\nTotal Terkumpul: *${rp(tot)}*\nTarget: Rp 200.000.000 (${p}%)\nJumlah Transaksi: ${data.length} donatur\nSetara: ${Math.floor(tot/100000)} / 2.000 sertifikat\n\n_Dikelola oleh Pemuda Pemudi RT 003._`;
+  try{await navigator.clipboard.writeText(txt);toast("Rekap WA berhasil disalin!")}catch{prompt("Salin rekap WA:",txt)}
+};
+</script>
+</body>
+</html>
