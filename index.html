@@ -1031,3 +1031,699 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
+    }
+
+    /* Print Rules */
+    @media print {
+      body {
+        background: #ffffff !important;
+        display: block !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body::before { display: none !important; }
+
+      /* Print ONLY the receipt modal */
+      body.printing-receipt .app-shell,
+      body.printing-receipt .modal-head,
+      body.printing-receipt .receipt-picker-wrap,
+      body.printing-receipt .modal-footer,
+      body.printing-receipt .toast {
+        display: none !important;
+      }
+
+      body.printing-receipt .modal-backdrop {
+        position: static !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      body.printing-receipt .modal-shell {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+
+      body.printing-receipt .modal-scroll {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      body.printing-receipt .receipt-paper { border-color: #cbd5e1 !important; }
+
+      /* Print the donor list report */
+      body:not(.printing-receipt) .hero-card,
+      body:not(.printing-receipt) .search-input,
+      body:not(.printing-receipt) .filter-row,
+      body:not(.printing-receipt) .donor-toolbar,
+      body:not(.printing-receipt) .addr-hint,
+      body:not(.printing-receipt) .btn-mini-receipt,
+      body:not(.printing-receipt) .col-actions,
+      body:not(.printing-receipt) .contact-card,
+      body:not(.printing-receipt) .footer-note,
+      body:not(.printing-receipt) .section-head,
+      body:not(.printing-receipt) .modal-backdrop,
+      body:not(.printing-receipt) .toast {
+        display: none !important;
+      }
+
+      body:not(.printing-receipt) .app-shell {
+        max-width: 100%;
+        padding: 0;
+        gap: 10px;
+      }
+
+      body:not(.printing-receipt) .print-header {
+        display: block !important;
+        border-top: 5px solid #059669;
+        padding: 12px 0 8px;
+        text-align: center;
+      }
+
+      body:not(.printing-receipt) .print-header h1 { margin: 0; font-size: 19px; font-weight: 800; color: #0f172a; }
+      body:not(.printing-receipt) .print-header p { margin: 3px 0 8px; font-size: 11.5px; color: #475569; }
+      body:not(.printing-receipt) .glass-card { background: #ffffff !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+      body:not(.printing-receipt) .donor-list-wrap,
+      body:not(.printing-receipt) .donor-table-wrap { max-height: none !important; overflow: visible !important; border: none !important; box-shadow: none !important; }
+      body:not(.printing-receipt) .donor-table { min-width: 100%; font-size: 10.5px; }
+      body:not(.printing-receipt) .donor-table th { position: static; }
+      body:not(.printing-receipt) .donor-address { display: block !important; overflow: visible !important; }
+      body:not(.printing-receipt) .donor-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; border-color: #cbd5e1 !important; background: #ffffff !important; }
+      body:not(.printing-receipt) .hadits-card { break-inside: avoid; page-break-inside: avoid; margin-top: 10px; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Print-only Header -->
+    <div class="print-header">
+      <h1>Daftar Donatur &amp; Pemegang Sertifikat</h1>
+      <p>Masjid Al-Hidayah Kav. Suka Damai • RT 03 / RW 06, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam</p>
+      <span class="count-pill" id="printCountPill">0 ditampilkan</span>
+      <span style="font-size:11px;color:#64748b;margin-left:8px;" id="printMetaDate"></span>
+    </div>
+
+    <!-- Hero & Progress (Centered) -->
+    <section class="hero-card">
+      <div class="hero-pill">Transparansi Infaq Resmi</div>
+      <h1>Masjid Al-Hidayah Kav. Suka Damai</h1>
+      <p class="hero-sub">Program Pengadaan Karpet &amp; AC Masjid • RT 03 / RW 06, Tanjung Piayu, Batam</p>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span class="progress-label">Progres Penggalangan Dana</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-foot">
+          <span id="progressCollected">Terkumpul: Rp 0</span>
+          <span>Target: Rp 200.000.000</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Terkumpul</div>
+          <div class="stat-value emerald" id="statTotalDana">Rp 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Jumlah Donatur</div>
+          <div class="stat-value" id="statTotalData">0 Data</div>
+        </div>
+        <div class="stat-box full">
+          <div class="stat-label">Setara Sertifikat (@100RB)</div>
+          <div class="stat-value" id="statSertifikat">0 / 2.000</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Donatur -->
+    <section class="glass-card">
+      <div class="section-head">
+        <h2>Daftar Donatur &amp; Pemegang Sertifikat</h2>
+        <span class="count-pill" id="donorCount">0 ditampilkan</span>
+      </div>
+
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Cari nama, no. kertas, atau alamat..."
+      />
+
+      <div class="filter-row">
+        <select id="statusFilter" class="filter-select">
+          <option value="SEMUA">Semua Status</option>
+          <option value="Disetorkan">Disetorkan</option>
+          <option value="Belum Disetorkan">Belum Disetorkan</option>
+          <option value="Di Petugas">Di Petugas</option>
+        </select>
+        <button type="button" class="btn-refresh" id="btnRefresh">↻ Perbarui</button>
+      </div>
+
+      <div class="donor-toolbar">
+        <div class="view-toggle">
+          <button type="button" class="btn-pill active" id="btnViewCard">Kartu Ringkas</button>
+          <button type="button" class="btn-pill" id="btnViewTable">Tabel</button>
+        </div>
+        <div class="download-actions">
+          <button type="button" class="btn-pill btn-download" id="btnDownloadCSV">⬇ Download Excel (CSV)</button>
+          <button type="button" class="btn-pill btn-download" id="btnDownloadPDF">⬇ Simpan PDF</button>
+          <button type="button" class="btn-pill btn-download receipt" id="btnOpenReceiptToolbar">🧾 Kuitansi</button>
+        </div>
+      </div>
+
+      <div id="donorContainer">
+        <div class="empty-state">Memuat data donatur terbaru...</div>
+      </div>
+    </section>
+
+    <!-- Hadits Card -->
+    <section class="glass-card">
+      <div class="hadits-card">
+        <p class="hadits-title">“Sedekah Hari Ini, Pahala Mengalir Tiada Henti”</p>
+        <p class="hadits-text">
+          “Jika wafat anak cucu Adam maka putuslah amalnya kecuali tiga perkara: pertama, shadaqah jariyah;
+          kedua, ilmu yang bermanfaat; ketiga, anak shaleh yang mendoakannya.” (HR. Bukhari &amp; Muslim)
+        </p>
+      </div>
+    </section>
+
+    <!-- Kontak Panitia -->
+    <section class="glass-card contact-card">
+      <div class="contact-head">
+        <h2>Kontak Panitia (Klik untuk WhatsApp)</h2>
+        <span class="count-pill">1 Sertifikat = Rp 100.000</span>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </section>
+
+    <p class="footer-note">
+      Laporan ini diperbarui otomatis dari catatan resmi panitia Masjid Al-Hidayah Kav. Suka Damai.
+    </p>
+  </div>
+
+  <!-- Receipt Modal (Bukti Terima Infaq) -->
+  <div id="receiptModal" class="modal-backdrop hidden">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <span class="modal-head-title">🧾 Kuitansi / Bukti Terima Infaq</span>
+        <button type="button" class="modal-close" id="btnCloseModalTop" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div id="receiptPickerWrap" class="receipt-picker-wrap hidden">
+        <label for="receiptSelect">Pilih Donatur untuk Kuitansi</label>
+        <select id="receiptSelect" class="filter-select" style="padding:8px 12px;font-size:12.5px;"></select>
+      </div>
+
+      <div class="modal-scroll">
+        <div id="receiptPaper" class="receipt-paper">
+          <div class="receipt-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/>
+              <path d="m18 15-2-2"/>
+              <path d="m15 18-2-2"/>
+            </svg>
+          </div>
+          <h3 class="receipt-title">BUKTI TERIMA INFAQ</h3>
+          <p class="receipt-sub">Tanda Terima Resmi Pencatatan Kertas Infaq<br />Masjid Al-Hidayah Kav. Suka Damai</p>
+
+          <div class="receipt-row"><span>No. Kertas</span><strong id="rcNo">-</strong></div>
+          <div class="receipt-row"><span>Tanggal</span><strong id="rcTanggal">-</strong></div>
+          <div class="receipt-row"><span>Nama Donatur</span><strong id="rcNama">-</strong></div>
+          <div class="receipt-row"><span>Alamat / Blok</span><strong id="rcAlamat">-</strong></div>
+          <div class="receipt-row"><span>Kategori</span><strong id="rcKategori">Infaq</strong></div>
+          <div class="receipt-row"><span>Status</span><strong id="rcStatus">-</strong></div>
+          <div class="receipt-row"><span>Keterangan</span><strong id="rcKeterangan">-</strong></div>
+
+          <div class="receipt-nominal-box">
+            <div class="receipt-nominal-label">Nominal Infaq</div>
+            <div class="receipt-nominal-value" id="rcNominal">Rp 0</div>
+          </div>
+
+          <div class="receipt-sign">
+            <p class="receipt-prayer">Semoga menjadi amal<br />jariyah<br />dan membawa keberkahan.</p>
+            <div class="sign-box">
+              <div>Pengurus / Panitia,</div>
+              <div class="sign-line" id="rcPetugas">Tanda Tangan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-receipt-close" id="btnCloseModal">Tutup</button>
+        <button type="button" class="btn-receipt-pdf" id="btnUnduhKuitansi">⬇ Unduh PDF</button>
+        <button type="button" class="btn-receipt-print" id="btnCetakKuitansi">Cetak Kuitansi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwnc_N1ss2e8u363n54FBnaCMeK_Fw7KSxacPZJMvR9V2PUSTmiSItFkRIdh_Y961c2Uw/exec";
+    const DEFAULT_CATATAN = "Infaq Karpet & AC";
+    const TARGET_DANA = 200000000;
+    const HARGA_SERTIFIKAT = 100000;
+    const TOTAL_SERTIFIKAT = 2000;
+
+    const KONTAK_PANITIA = [
+      { nama: "Abda'u", peran: "Ketua Panitia", hp: "0859 5139 1715", wa: "6285951391715" },
+      { nama: "Anwar", peran: "Ketua Masjid", hp: "0852 6430 3871", wa: "6285264303871" },
+      { nama: "Ridho", peran: "Sekretaris", hp: "0896 1953 1294", wa: "6289619531294" },
+      { nama: "Slamet", peran: "Panitia", hp: "0882 7144 9427", wa: "6288271449427" },
+      { nama: "Hendro", peran: "Panitia", hp: "0821 7002 4682", wa: "6282170024682" },
+      { nama: "Wawan", peran: "Panitia", hp: "0812 6195 2669", wa: "6281261952669" },
+      { nama: "M. Amin", peran: "Panitia", hp: "0813 6400 9043", wa: "6281364009043" },
+      { nama: "Rizky", peran: "Panitia", hp: "0821 7059 3457", wa: "6282170593457" }
+    ];
+
+    let allData = [];
+    let filteredData = [];
+    let viewMode = "card";
+    let activeReceipt = null;
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function parseNominal(val) {
+      if (typeof val === "number" && !isNaN(val)) return Math.round(val);
+      return Number(String(val ?? "0").replace(/[^\d-]/g, "")) || 0;
+    }
+
+    function formatRupiah(val) {
+      return "Rp " + parseNominal(val).toLocaleString("id-ID");
+    }
+
+    function formatTitle(val) {
+      const s = String(val ?? "").trim();
+      if (!s) return "";
+      if (s.toLowerCase() === "qris") return "QRIS";
+      return s.replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    function parseDateObj(val) {
+      if (!val) return null;
+      const s = String(val).trim();
+      const ymd = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (ymd) return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function formatTanggalIndo(val) {
+      if (!val) return "-";
+      const d = parseDateObj(val);
+      if (!d) return String(val).trim();
+      return new Intl.DateTimeFormat("id-ID", {
+        day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta"
+      }).format(d);
+    }
+
+    function parseKeteranganParts(rawKet) {
+      const s = String(rawKet ?? "").trim();
+      if (!s) return { metode: "", catatan: "" };
+      const split = s.match(/^(tunai|transfer|qris)\s*[-–—]\s*(.+)$/i);
+      if (split) return { metode: formatTitle(split[1]), catatan: split[2].trim() };
+      if (/^(tunai|transfer|qris)$/i.test(s)) return { metode: formatTitle(s), catatan: "" };
+      return { metode: "", catatan: s };
+    }
+
+    function formatReceiptKeterangan(rawKet) {
+      const s = String(rawKet ?? "").trim();
+      if (!s) return `Tunai - ${DEFAULT_CATATAN}`;
+      if (/^(tunai|transfer|qris)$/i.test(s)) return `${formatTitle(s)} - ${DEFAULT_CATATAN}`;
+      return formatTitle(s);
+    }
+
+    function extractRows(json) {
+      if (Array.isArray(json)) return json;
+      if (json && Array.isArray(json.data)) return json.data;
+      if (json && Array.isArray(json.records)) return json.records;
+      if (json && Array.isArray(json.rows)) return json.rows;
+      if (json && Array.isArray(json.items)) return json.items;
+      return [];
+    }
+
+    function normalizeRow(r) {
+      const rawKat = String(r.kategori ?? r["Kategori"] ?? "").trim();
+      return {
+        noKertas: String(r.noKertas ?? r.no_kertas ?? r["No. Kertas"] ?? r["No. Kertas "] ?? "-").trim(),
+        tanggalRaw: r.tanggal ?? r["Tanggal"] ?? "",
+        namaDonatur: String(r.namaDonatur ?? r.nama ?? r["Nama Donatur"] ?? "-").trim(),
+        alamat: String(r.alamat ?? r["Alamat"] ?? "").trim(),
+        nominal: parseNominal(r.nominal ?? r["Nominal"] ?? 0),
+        kategori: rawKat && !/^\d+$/.test(rawKat) ? formatTitle(rawKat) : "Infaq",
+        statusKertas: formatTitle(r.statusKertas ?? r.status ?? r["Status Kertas"] ?? "Disetorkan"),
+        petugas: String(r.petugas ?? r["Petugas"] ?? "-").trim(),
+        keterangan: String(r.keterangan ?? r.metode ?? r["Keterangan"] ?? "").trim()
+      };
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById("contactGrid");
+      grid.innerHTML = KONTAK_PANITIA.map((p) => {
+        const msg = encodeURIComponent(`Assalamu'alaikum Pak ${p.nama}, saya ingin bertanya / konfirmasi infaq Karpet & AC Masjid Al-Hidayah.`);
+        return `
+          <a class="contact-item" href="https://wa.me/${p.wa}?text=${msg}" target="_blank" rel="noopener">
+            <span class="contact-name">${escapeHtml(p.nama)}</span>
+            <span class="contact-role">${escapeHtml(p.peran)}</span>
+            <span class="contact-phone">${escapeHtml(p.hp)}</span>
+          </a>`;
+      }).join("");
+    }
+
+    function updateSummary() {
+      const valid = allData.filter((r) => r.statusKertas.toLowerCase() !== "batal");
+      const total = valid.reduce((sum, r) => sum + r.nominal, 0);
+      const pct = Math.min(100, (total / TARGET_DANA) * 100);
+      const cert = Math.floor(total / HARGA_SERTIFIKAT);
+
+      document.getElementById("progressPct").textContent = pct.toFixed(1).replace(".", ",") + "%";
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressCollected").textContent = "Terkumpul: " + formatRupiah(total);
+      document.getElementById("statTotalDana").textContent = formatRupiah(total);
+      document.getElementById("statTotalData").textContent = valid.length.toLocaleString("id-ID") + " Data";
+      document.getElementById("statSertifikat").textContent = cert.toLocaleString("id-ID") + " / " + TOTAL_SERTIFIKAT.toLocaleString("id-ID");
+    }
+
+    function statusClass(status) {
+      const s = String(status).toLowerCase();
+      if (s.includes("batal")) return "badge-status cancel";
+      if (s.includes("belum") || s.includes("petugas")) return "badge-status warn";
+      return "badge-status";
+    }
+
+    function applyFilter() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+
+      filteredData = allData.filter((r) => {
+        const matchStatus = st === "SEMUA" || r.statusKertas.toLowerCase() === st.toLowerCase();
+        const matchQuery = !q || [r.noKertas, r.namaDonatur, r.alamat, r.petugas, r.keterangan]
+          .some((f) => String(f).toLowerCase().includes(q));
+        return matchStatus && matchQuery;
+      });
+
+      const countText = filteredData.length.toLocaleString("id-ID") + " ditampilkan";
+      document.getElementById("donorCount").textContent = countText;
+      document.getElementById("printCountPill").textContent = countText;
+      document.getElementById("printMetaDate").textContent = "Dicetak: " + formatTanggalIndo(new Date());
+      renderDonatur();
+    }
+
+    function renderDonatur() {
+      const box = document.getElementById("donorContainer");
+      if (!filteredData.length) {
+        box.innerHTML = `<div class="empty-state">Belum ada data donatur yang cocok.</div>`;
+        return;
+      }
+
+      if (viewMode === "table") {
+        const rows = filteredData.map((r, i) => `
+          <tr>
+            <td><span class="badge badge-no">${escapeHtml(r.noKertas)}</span></td>
+            <td><strong>${escapeHtml(r.namaDonatur)}</strong></td>
+            <td class="col-nominal">${formatRupiah(r.nominal)}</td>
+            <td><span class="badge ${statusClass(r.statusKertas)}">${escapeHtml(r.statusKertas)}</span></td>
+            <td>${escapeHtml(r.keterangan ? formatTitle(r.keterangan) : "-")}</td>
+            <td style="white-space:nowrap;">${escapeHtml(formatTanggalIndo(r.tanggalRaw))}</td>
+            <td>${escapeHtml(r.petugas)}</td>
+            <td style="min-width:190px;">${escapeHtml(r.alamat || "-")}</td>
+            <td class="col-actions" style="white-space:nowrap;">
+              <button type="button" class="btn-mini-receipt" data-receipt-idx="${i}">🧾 Kuitansi</button>
+            </td>
+          </tr>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="donor-table-wrap">
+            <table class="donor-table">
+              <thead>
+                <tr>
+                  <th>No. Kertas</th><th>Nama Donatur</th><th>Nominal</th>
+                  <th>Status</th><th>Keterangan</th><th>Tanggal</th><th>Petugas</th><th>Alamat</th><th class="col-actions">Bukti</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="donor-list-wrap">` + filteredData.map((r, i) => {
+        const parts = parseKeteranganParts(r.keterangan);
+        const longAddr = r.alamat.length > 52;
+        return `
+          <article class="donor-card">
+            <div class="donor-head">
+              <div class="badge-row">
+                <span class="badge badge-no">${escapeHtml(r.noKertas)}</span>
+                <span class="badge ${statusClass(r.statusKertas)}">${escapeHtml(r.statusKertas)}</span>
+                ${parts.metode ? `<span class="badge badge-metode">${escapeHtml(parts.metode)}</span>` : ""}
+              </div>
+              <div class="donor-nominal">${formatRupiah(r.nominal)}</div>
+            </div>
+            <div class="donor-name">${escapeHtml(r.namaDonatur)}</div>
+            ${r.alamat ? `
+              <p class="donor-address" data-toggle="addr">${escapeHtml("Alamat: " + r.alamat)}</p>
+              ${longAddr ? `<span class="addr-hint" data-toggle="hint">Lihat alamat lengkap</span>` : ""}
+            ` : `<p class="donor-address" style="font-style:italic;color:#94a3b8;">Alamat belum diisi</p>`}
+            ${parts.catatan ? `<p class="donor-note">${escapeHtml(parts.catatan)}</p>` : ""}
+            <div class="donor-meta">
+              <span>${escapeHtml(formatTanggalIndo(r.tanggalRaw))}</span>
+              <span class="meta-right">
+                <span>Petugas: ${escapeHtml(r.petugas)}</span>
+                <button type="button" class="btn-mini-receipt" data-receipt-idx="${i}">🧾 Kuitansi</button>
+              </span>
+            </div>
+          </article>`;
+      }).join("") + `</div>`;
+    }
+
+    function populateReceipt(r) {
+      activeReceipt = r;
+      document.getElementById("rcNo").textContent = r.noKertas;
+      document.getElementById("rcTanggal").textContent = formatTanggalIndo(r.tanggalRaw);
+      document.getElementById("rcNama").textContent = r.namaDonatur;
+      document.getElementById("rcAlamat").textContent = r.alamat || "-";
+      document.getElementById("rcKategori").textContent = r.kategori || "Infaq";
+      document.getElementById("rcStatus").textContent = r.statusKertas;
+      document.getElementById("rcKeterangan").textContent = formatReceiptKeterangan(r.keterangan);
+      document.getElementById("rcNominal").textContent = formatRupiah(r.nominal);
+      document.getElementById("rcPetugas").textContent = r.petugas && r.petugas !== "-" ? r.petugas : "Tanda Tangan";
+    }
+
+    function openReceipt(idx = 0) {
+      if (!filteredData.length) {
+        showToast("Belum ada data donatur untuk dibuat kuitansi.");
+        return;
+      }
+      const safeIdx = Math.max(0, Math.min(idx, filteredData.length - 1));
+      const pickerWrap = document.getElementById("receiptPickerWrap");
+      const picker = document.getElementById("receiptSelect");
+
+      if (filteredData.length > 1) {
+        picker.innerHTML = filteredData.map((r, i) =>
+          `<option value="${i}">${escapeHtml(r.noKertas)} — ${escapeHtml(r.namaDonatur)} (${formatRupiah(r.nominal)})</option>`
+        ).join("");
+        picker.value = String(safeIdx);
+        pickerWrap.classList.remove("hidden");
+      } else {
+        pickerWrap.classList.add("hidden");
+      }
+
+      populateReceipt(filteredData[safeIdx]);
+      document.getElementById("receiptModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").classList.add("hidden");
+      document.body.classList.remove("printing-receipt");
+      document.body.style.overflow = "";
+    }
+
+    function printReceipt() {
+      document.body.classList.add("printing-receipt");
+      window.print();
+    }
+
+    function downloadReceiptPDF() {
+      if (!activeReceipt) return;
+      const safeNo = activeReceipt.noKertas.replace(/[^\w\-]/g, "_") || "Donasi";
+      const el = document.getElementById("receiptPaper");
+      if (typeof html2pdf === "undefined") {
+        showToast("Dialihkan ke menu Simpan PDF browser...");
+        printReceipt();
+        return;
+      }
+      const btn = document.getElementById("btnUnduhKuitansi");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+      html2pdf().set({
+        margin: 10,
+        filename: `Kuitansi-${safeNo}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+        jsPDF: { unit: "mm", format: "a5", orientation: "portrait" }
+      }).from(el).save()
+        .then(() => showToast(`Kuitansi-${safeNo}.pdf berhasil diunduh.`))
+        .catch(() => {
+          showToast("Dialihkan ke menu Simpan PDF browser...");
+          printReceipt();
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.textContent = "⬇ Unduh PDF";
+        });
+    }
+
+    function csvCell(val) {
+      let s = String(val ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function downloadCSV() {
+      if (!filteredData.length) {
+        showToast("Belum ada data donatur untuk diunduh.");
+        return;
+      }
+      const header = ["No. Kertas", "Tanggal", "Nama Donatur", "Alamat", "Nominal", "Status Kertas", "Petugas", "Keterangan"];
+      const lines = [header.map(csvCell).join(",")];
+      let total = 0;
+
+      filteredData.forEach((r) => {
+        total += r.nominal;
+        lines.push([
+          r.noKertas,
+          formatTanggalIndo(r.tanggalRaw),
+          r.namaDonatur,
+          r.alamat,
+          r.nominal,
+          r.statusKertas,
+          r.petugas,
+          r.keterangan ? formatTitle(r.keterangan) : ""
+        ].map(csvCell).join(","));
+      });
+
+      lines.push(["TOTAL", "", `${filteredData.length} Donatur`, "", total, "", "", ""].map(csvCell).join(","));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const tgl = new Date().toISOString().slice(0, 10);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Daftar-Donatur-Masjid-Al-Hidayah-${tgl}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function loadData() {
+      const btn = document.getElementById("btnRefresh");
+      const box = document.getElementById("donorContainer");
+      btn.disabled = true;
+      btn.textContent = "Memuat...";
+      try {
+        const res = await fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const json = await res.json();
+        allData = extractRows(json)
+          .map(normalizeRow)
+          .filter((r) => r.noKertas !== "-" || r.namaDonatur !== "-");
+        updateSummary();
+        applyFilter();
+      } catch (err) {
+        box.innerHTML = `<div class="empty-state">Gagal memuat data. Periksa koneksi internet lalu tekan <strong>Perbarui</strong>.</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "↻ Perbarui";
+      }
+    }
+
+    document.getElementById("donorContainer").addEventListener("click", (e) => {
+      const receiptBtn = e.target.closest("[data-receipt-idx]");
+      if (receiptBtn) {
+        openReceipt(Number(receiptBtn.dataset.receiptIdx));
+        return;
+      }
+      const toggleEl = e.target.closest("[data-toggle]");
+      if (toggleEl) {
+        const card = toggleEl.closest(".donor-card");
+        if (!card) return;
+        const addr = card.querySelector(".donor-address");
+        const hint = card.querySelector(".addr-hint");
+        if (!addr) return;
+        const open = addr.classList.toggle("expanded");
+        if (hint) hint.textContent = open ? "Tutup alamat" : "Lihat alamat lengkap";
+      }
+    });
+
+    document.getElementById("btnViewCard").addEventListener("click", () => {
+      viewMode = "card";
+      document.getElementById("btnViewCard").classList.add("active");
+      document.getElementById("btnViewTable").classList.remove("active");
+      renderDonatur();
+    });
+
+    document.getElementById("btnViewTable").addEventListener("click", () => {
+      viewMode = "table";
+      document.getElementById("btnViewTable").classList.add("active");
+      document.getElementById("btnViewCard").classList.remove("active");
+      renderDonatur();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", applyFilter);
+    document.getElementById("statusFilter").addEventListener("change", applyFilter);
+    document.getElementById("btnRefresh").addEventListener("click", loadData);
+    document.getElementById("btnDownloadCSV").addEventListener("click", downloadCSV);
+    document.getElementById("btnDownloadPDF").addEventListener("click", () => {
+      document.body.classList.remove("printing-receipt");
+      window.print();
+    });
+    document.getElementById("btnOpenReceiptToolbar").addEventListener("click", () => openReceipt(0));
+    document.getElementById("receiptSelect").addEventListener("change", (e) => {
+      const row = filteredData[Number(e.target.value)];
+      if (row) populateReceipt(row);
+    });
+    document.getElementById("btnCloseModal").addEventListener("click", closeReceipt);
+    document.getElementById("btnCloseModalTop").addEventListener("click", closeReceipt);
+    document.getElementById("receiptModal").addEventListener("click", (e) => {
+      if (e.target.id === "receiptModal") closeReceipt();
+    });
+    document.getElementById("btnUnduhKuitansi").addEventListener("click", downloadReceiptPDF);
+    document.getElementById("btnCetakKuitansi").addEventListener("click", printReceipt);
+    window.addEventListener("afterprint", () => document.body.classList.remove("printing-receipt"));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("receiptModal").classList.contains("hidden")) closeReceipt();
+    });
+
+    renderContacts();
+    loadData();
+  </script>
+</body>
+</html>
