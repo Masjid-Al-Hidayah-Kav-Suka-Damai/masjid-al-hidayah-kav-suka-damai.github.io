@@ -198,3 +198,1274 @@
       top: 0;
       left: 18px;
       right: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      pointer-events: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 253, 248, 0.8) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 18px;
+      padding: 12px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-value { font-family: var(--font-display); font-size: 17px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-value.emerald { color: var(--emerald-dark); }
+
+    /* Centered Titles */
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(236, 253, 245, 0.85);
+      border: 1px solid rgba(110, 231, 183, 0.65);
+      color: var(--emerald-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 600; color: #334155; }
+    .input-row { display: flex; gap: 6px; }
+
+    .ctrl {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--text);
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 10px -6px rgba(6, 78, 59, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ctrl:focus {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(16, 185, 129, 0.6);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+    }
+
+    .field-hint { font-size: 11px; font-style: italic; color: var(--emerald-dark); min-height: 15px; }
+
+    .btn-primary {
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 18px -6px rgba(5, 150, 105, 0.38);
+      transition: transform 0.2s var(--ease-glass);
+    }
+
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.8);
+      color: #334155;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-small {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.9);
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.18s var(--ease-glass);
+    }
+
+    .btn-small:active { transform: scale(0.96); }
+    .btn-small.teal { background: rgba(236, 253, 245, 0.95); border-color: rgba(45, 212, 191, 0.65); color: #0f766e; }
+    .btn-small.blue { background: rgba(239, 246, 255, 0.95); border-color: #bfdbfe; color: #1d4ed8; }
+    .btn-small.red { background: rgba(254, 242, 242, 0.95); border-color: #fecaca; color: var(--danger); }
+
+    .form-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter & Centered 3-Button Toolbar */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 9px;
+      margin: 10px 0 12px;
+    }
+
+    .donor-toolbar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 3px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .btn-pill {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-glass), background-color 0.2s ease;
+    }
+
+    .btn-pill:active { transform: scale(0.97); }
+    .view-toggle .btn-pill.active {
+      background: linear-gradient(145deg, #0f766e 0%, #065f46 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -5px rgba(15, 118, 110, 0.42);
+    }
+
+    .btn-download {
+      background: linear-gradient(155deg, rgba(236, 253, 245, 0.92) 0%, rgba(209, 250, 229, 0.72) 100%);
+      border-color: rgba(110, 231, 183, 0.72);
+      color: var(--emerald-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 14px -8px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-download.receipt {
+      background: linear-gradient(155deg, rgba(240, 253, 250, 0.95) 0%, rgba(204, 251, 241, 0.78) 100%);
+      border-color: rgba(45, 212, 191, 0.65);
+      color: #0f766e;
+    }
+
+    /* Donor List & Cards */
+    .donor-list-wrap {
+      max-height: 500px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 2px 3px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(5, 150, 105, 0.28) transparent;
+    }
+
+    .donor-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 253, 251, 0.76) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.24s var(--ease-glass), box-shadow 0.24s var(--ease-glass);
+    }
+
+    .donor-card:hover { transform: translateY(-1px); }
+
+    .donor-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .badge-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+
+    .badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-no { background: rgba(241, 245, 249, 0.9); color: #334155; font-variant-numeric: tabular-nums; }
+    .badge-status { background: rgba(209, 250, 229, 0.92); color: #047857; }
+    .badge-status.warn { background: rgba(254, 243, 199, 0.95); color: #b45309; }
+    .badge-status.cancel { background: rgba(254, 226, 226, 0.95); color: #b91c1c; }
+    .badge-metode { background: rgba(224, 242, 254, 0.92); color: #0369a1; }
+
+    .donor-nominal { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums; margin-left: auto; }
+    .donor-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin: 0 0 3px; }
+
+    .donor-address {
+      font-size: 12.5px;
+      color: #475569;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .donor-address.expanded { display: block; overflow: visible; }
+    .addr-hint { font-size: 11px; font-style: italic; color: var(--emerald); cursor: pointer; display: inline-block; margin-top: 2px; }
+    .donor-note { margin: 4px 0 0; font-size: 11.5px; font-style: italic; color: var(--muted); }
+
+    .donor-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+
+    .donor-table-wrap {
+      max-height: 500px;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .donor-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 12px; }
+    .donor-table th, .donor-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .donor-table th { position: sticky; top: 0; background: rgba(236, 253, 245, 0.96); color: #065f46; font-weight: 700; white-space: nowrap; z-index: 1; }
+    .col-nominal { font-weight: 700; color: var(--emerald); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Smooth Frosted Receipt Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      animation: fadeOverlay 0.22s ease both;
+    }
+
+    @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes glassPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-shell {
+      width: 100%;
+      max-width: 430px;
+      max-height: 92vh;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 60px -16px rgba(6, 78, 59, 0.32);
+      animation: glassPop 0.3s var(--ease-glass) both;
+    }
+
+    .modal-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .modal-close { border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; color: #334155; }
+    .receipt-picker-wrap { padding: 10px 16px 0; }
+    .receipt-picker-wrap label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .modal-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 16px 14px; }
+
+    .receipt-paper { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 18px; color: #0f172a; }
+    .receipt-icon { width: 50px; height: 50px; margin: 0 auto 10px; border-radius: 14px; background: #e6f7ef; border: 1px solid #a7f3d0; display: flex; align-items: center; justify-content: center; }
+    .receipt-title { margin: 0; text-align: center; font-size: 18px; font-weight: 800; letter-spacing: 0.01em; }
+    .receipt-sub { margin: 3px 0 14px; text-align: center; font-size: 11.5px; color: #64748b; padding-bottom: 12px; border-bottom: 1.5px dashed #cbd5e1; line-height: 1.45; }
+
+    .receipt-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; }
+    .receipt-row span:first-child { color: #64748b; flex-shrink: 0; }
+    .receipt-row strong { text-align: right; color: #0f172a; word-break: break-word; }
+
+    .receipt-nominal-box { margin: 15px 0; padding: 15px 12px; border-radius: 15px; background: #eaf7ee; border: 1px solid #86efac; text-align: center; }
+    .receipt-nominal-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #065f46; text-transform: uppercase; }
+    .receipt-nominal-value { font-family: var(--font-display); font-size: 25px; font-weight: 800; color: #064e3b; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .receipt-sign { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 16px; align-items: end; }
+    .receipt-prayer { margin: 0; font-size: 11.5px; font-style: italic; color: #334155; line-height: 1.5; }
+    .sign-box { text-align: center; font-size: 11.5px; color: #475569; }
+    .sign-line { margin-top: 34px; padding-top: 5px; border-top: 1px solid #94a3b8; font-weight: 700; color: #0f172a; }
+
+    .modal-footer { padding: 12px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; }
+    .btn-receipt-close, .btn-receipt-pdf, .btn-receipt-print {
+      font-family: var(--font-ui); font-size: 12.5px; padding: 10px 12px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+    }
+    .btn-receipt-close { font-weight: 600; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 10px 15px; }
+    .btn-receipt-pdf { font-weight: 700; border: none; background: #059669; color: #ffffff; }
+    .btn-receipt-print { font-weight: 700; border: none; background: #064e3b; color: #ffffff; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(6, 78, 59, 0.94);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .print-header { display: none; text-align: center; }
+    .empty-state { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; font-style: italic; }
+
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid .stat-box:last-child { grid-column: 1 / -1; }
+      .form-grid { grid-template-columns: 1fr; }
+      .download-actions .btn-pill { font-size: 11.5px; padding: 8px 11px; }
+      .modal-footer { grid-template-columns: 1fr 1fr; }
+      .btn-receipt-close { grid-column: 1 / -1; order: 3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: #ffffff !important; display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body::before { display: none !important; }
+
+      body.printing-receipt .app-shell,
+      body.printing-receipt .login-wrap,
+      body.printing-receipt .modal-head,
+      body.printing-receipt .receipt-picker-wrap,
+      body.printing-receipt .modal-footer,
+      body.printing-receipt .toast { display: none !important; }
+
+      body.printing-receipt .modal-backdrop { position: static !important; background: #ffffff !important; backdrop-filter: none !important; padding: 0 !important; display: block !important; }
+      body.printing-receipt .modal-shell { max-width: 100% !important; max-height: none !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+      body.printing-receipt .modal-scroll { padding: 0 !important; overflow: visible !important; }
+      body.printing-receipt .receipt-paper { border-color: #cbd5e1 !important; }
+
+      body:not(.printing-receipt) .topbar,
+      body:not(.printing-receipt) .stats-grid,
+      body:not(.printing-receipt) #formCard,
+      body:not(.printing-receipt) #searchInput,
+      body:not(.printing-receipt) .filter-row,
+      body:not(.printing-receipt) .donor-toolbar,
+      body:not(.printing-receipt) .card-actions,
+      body:not(.printing-receipt) .addr-hint,
+      body:not(.printing-receipt) .col-actions,
+      body:not(.printing-receipt) .card-title,
+      body:not(.printing-receipt) .modal-backdrop,
+      body:not(.printing-receipt) .toast { display: none !important; }
+
+      body:not(.printing-receipt) .app-shell { max-width: 100%; padding: 0; }
+      body:not(.printing-receipt) .print-header { display: block !important; border-top: 5px solid #059669; padding: 12px 0 8px; text-align: center; }
+      body:not(.printing-receipt) .print-header h1 { margin: 0; font-size: 19px; font-weight: 800; }
+      body:not(.printing-receipt) .print-header p { margin: 3px 0 8px; font-size: 11.5px; color: #475569; }
+      body:not(.printing-receipt) .glass-card { background: #ffffff !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+      body:not(.printing-receipt) .donor-list-wrap,
+      body:not(.printing-receipt) .donor-table-wrap { max-height: none !important; overflow: visible !important; border: none !important; box-shadow: none !important; }
+      body:not(.printing-receipt) .donor-address { display: block !important; overflow: visible !important; }
+      body:not(.printing-receipt) .donor-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; border-color: #cbd5e1 !important; background: #ffffff !important; }
+      body:not(.printing-receipt) .donor-table { min-width: 100%; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <h1>Panel Admin Infaq</h1>
+      <p>Masjid Al-Hidayah Kav. Suka Damai</p>
+      <input type="password" inputmode="numeric" id="pinInput" class="pin-input" maxlength="6" placeholder="••••" required />
+      <button type="submit" class="btn-primary" style="width:100%;">Masuk Panel Admin</button>
+      <div id="loginErr" class="login-err"></div>
+    </form>
+  </div>
+
+  <!-- Main Admin App -->
+  <div id="adminApp" class="app-shell hidden">
+    <div class="print-header">
+      <h1>Rekap Donatur &amp; Pemegang Sertifikat</h1>
+      <p>Masjid Al-Hidayah Kav. Suka Damai • RT 03 / RW 06, Tanjung Piayu, Batam</p>
+      <span class="count-pill" id="printCountPill">0 ditampilkan</span>
+      <span style="font-size:11px;color:#64748b;margin-left:8px;" id="printMetaDate"></span>
+    </div>
+
+    <header class="topbar">
+      <div>
+        <h1>Manajemen &amp; Pencatatan Infaq</h1>
+        <small>Masjid Al-Hidayah Kav. Suka Damai</small>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn-ghost-light" href="https://masjid-al-hidayah-kav-suka-damai.github.io/" target="_blank" rel="noopener">Lihat Web Warga</a>
+        <button type="button" class="btn-ghost-light" id="btnLogout">Keluar</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Total Terkumpul</div>
+        <div class="stat-value emerald" id="statTotalDana">Rp 0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Jumlah Donatur</div>
+        <div class="stat-value" id="statTotalData">0 Data</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Setara Sertifikat (@100RB)</div>
+        <div class="stat-value" id="statSertifikat">0 / 2.000</div>
+      </div>
+    </section>
+
+    <!-- Input / Edit Form -->
+    <section class="glass-card" id="formCard">
+      <div class="card-title">
+        <span id="formTitle">Input Donasi Baru</span>
+        <span class="count-pill" id="modeBadge">Mode Tambah</span>
+      </div>
+
+      <form id="donasiForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fNoKertas">No. Kertas</label>
+            <div class="input-row">
+              <input type="text" id="fNoKertas" class="ctrl" placeholder="FR-0001" required />
+              <button type="button" class="btn-secondary" id="btnAutoNo" style="padding:0 12px;">Auto</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fTanggal">Tanggal</label>
+            <input type="date" id="fTanggal" class="ctrl" required />
+          </div>
+
+          <div class="field full">
+            <label for="fNama">Nama Donatur</label>
+            <input type="text" id="fNama" class="ctrl" placeholder="Nama lengkap / keluarga / instansi" required />
+          </div>
+
+          <div class="field full">
+            <label for="fAlamat">Alamat / Blok</label>
+            <input type="text" id="fAlamat" class="ctrl" placeholder="Contoh: Kav. Suka Damai RT 03 RW 06 / alamat instansi" />
+          </div>
+
+          <div class="field">
+            <label for="fNominal">Nominal (Rp — angka saja)</label>
+            <input type="number" id="fNominal" class="ctrl" min="1000" step="500" placeholder="100000" required />
+            <span class="field-hint" id="nominalPreview">Rp 0</span>
+          </div>
+
+          <div class="field">
+            <label for="fStatus">Status Kertas</label>
+            <select id="fStatus" class="ctrl">
+              <option value="Disetorkan">Disetorkan</option>
+              <option value="Belum Disetorkan">Belum Disetorkan</option>
+              <option value="Di Petugas">Di Petugas</option>
+              <option value="Batal">Batal</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fPetugas">Petugas</label>
+            <input type="text" id="fPetugas" class="ctrl" list="petugasList" placeholder="Nama petugas penerima" required />
+            <datalist id="petugasList">
+              <option value="Abda'u"></option>
+              <option value="Anwar"></option>
+              <option value="Ridho"></option>
+              <option value="Slamet"></option>
+              <option value="Hendro"></option>
+              <option value="Wawan"></option>
+              <option value="M. Amin"></option>
+              <option value="Rizky"></option>
+            </datalist>
+          </div>
+
+          <div class="field">
+            <label for="fMetode">Metode Bayar</label>
+            <select id="fMetode" class="ctrl">
+              <option value="Tunai">Tunai</option>
+              <option value="Transfer">Transfer</option>
+              <option value="QRIS">QRIS</option>
+              <option value="Lainnya">Lainnya (tulis bebas)</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="fCatatan">Keterangan / Tujuan Program</label>
+            <input type="text" id="fCatatan" class="ctrl" value="Infaq Karpet & AC" placeholder="Contoh: Infaq Karpet & AC, atau catatan khusus donatur" />
+            <span class="field-hint" id="ketPreview">Tersimpan sebagai: Tunai - Infaq Karpet &amp; AC</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="btnSubmit">Simpan Data</button>
+          <button type="button" class="btn-secondary hidden" id="btnCancelEdit">Batal Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Daftar Donatur -->
+    <section class="glass-card">
+      <div class="card-title">
+        <span>Daftar Donatur &amp; Pemegang Sertifikat</span>
+        <span class="count-pill" id="donorCount">0 ditampilkan</span>
+      </div>
+
+      <input type="search" id="searchInput" class="ctrl" placeholder="Cari nama, no. kertas, atau alamat..." />
+
+      <div class="filter-row">
+        <select id="statusFilter" class="ctrl">
+          <option value="SEMUA">Semua Status</option>
+          <option value="Disetorkan">Disetorkan</option>
+          <option value="Belum Disetorkan">Belum Disetorkan</option>
+          <option value="Di Petugas">Di Petugas</option>
+          <option value="Batal">Batal</option>
+        </select>
+        <button type="button" class="btn-primary" id="btnRefresh" style="padding:10px 15px;font-size:13px;">↻ Perbarui</button>
+      </div>
+
+      <div class="donor-toolbar">
+        <div class="view-toggle">
+          <button type="button" class="btn-pill active" id="btnViewCard">Kartu Ringkas</button>
+          <button type="button" class="btn-pill" id="btnViewTable">Tabel</button>
+        </div>
+        <div class="download-actions">
+          <button type="button" class="btn-pill btn-download" id="btnDownloadCSV">⬇ Download Excel (CSV)</button>
+          <button type="button" class="btn-pill btn-download" id="btnDownloadPDF">⬇ Simpan PDF</button>
+          <button type="button" class="btn-pill btn-download receipt" id="btnOpenReceiptToolbar">🧾 Kuitansi</button>
+        </div>
+      </div>
+
+      <div id="donorContainer">
+        <div class="empty-state">Memuat data donatur...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="modal-backdrop hidden">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <span>🧾 Kuitansi / Bukti Terima Infaq</span>
+        <button type="button" class="modal-close" id="btnCloseModalTop" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div id="receiptPickerWrap" class="receipt-picker-wrap hidden">
+        <label for="receiptSelect">Pilih Donatur untuk Kuitansi</label>
+        <select id="receiptSelect" class="ctrl" style="padding:8px 12px;font-size:12.5px;"></select>
+      </div>
+
+      <div class="modal-scroll">
+        <div id="receiptPaper" class="receipt-paper">
+          <div class="receipt-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/>
+              <path d="m18 15-2-2"/>
+              <path d="m15 18-2-2"/>
+            </svg>
+          </div>
+          <h3 class="receipt-title">BUKTI TERIMA INFAQ</h3>
+          <p class="receipt-sub">Tanda Terima Resmi Pencatatan Kertas Infaq<br />Masjid Al-Hidayah Kav. Suka Damai</p>
+
+          <div class="receipt-row"><span>No. Kertas</span><strong id="rcNo">-</strong></div>
+          <div class="receipt-row"><span>Tanggal</span><strong id="rcTanggal">-</strong></div>
+          <div class="receipt-row"><span>Nama Donatur</span><strong id="rcNama">-</strong></div>
+          <div class="receipt-row"><span>Alamat / Blok</span><strong id="rcAlamat">-</strong></div>
+          <div class="receipt-row"><span>Kategori</span><strong id="rcKategori">Infaq</strong></div>
+          <div class="receipt-row"><span>Status</span><strong id="rcStatus">-</strong></div>
+          <div class="receipt-row"><span>Keterangan</span><strong id="rcKeterangan">-</strong></div>
+
+          <div class="receipt-nominal-box">
+            <div class="receipt-nominal-label">Nominal Infaq</div>
+            <div class="receipt-nominal-value" id="rcNominal">Rp 0</div>
+          </div>
+
+          <div class="receipt-sign">
+            <p class="receipt-prayer">Semoga menjadi amal<br />jariyah<br />dan membawa keberkahan.</p>
+            <div class="sign-box">
+              <div>Pengurus / Panitia,</div>
+              <div class="sign-line" id="rcPetugas">Tanda Tangan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-receipt-close" id="btnCloseModal">Tutup</button>
+        <button type="button" class="btn-receipt-pdf" id="btnUnduhKuitansi">⬇ Unduh PDF</button>
+        <button type="button" class="btn-receipt-print" id="btnCetakKuitansi">Cetak Kuitansi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwnc_N1ss2e8u363n54FBnaCMeK_Fw7KSxacPZJMvR9V2PUSTmiSItFkRIdh_Y961c2Uw/exec";
+    const ADMIN_PIN = "0896";
+    const DEFAULT_CATATAN = "Infaq Karpet & AC";
+    const HARGA_SERTIFIKAT = 100000;
+    const TOTAL_SERTIFIKAT = 2000;
+
+    let allData = [];
+    let filteredData = [];
+    let viewMode = "card";
+    let editingRow = null;
+    let activeReceipt = null;
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function parseNominal(val) {
+      if (typeof val === "number" && !isNaN(val)) return Math.round(val);
+      return Number(String(val ?? "0").replace(/[^\d-]/g, "")) || 0;
+    }
+
+    function formatRupiah(val) {
+      return "Rp " + parseNominal(val).toLocaleString("id-ID");
+    }
+
+    function formatTitle(val) {
+      const s = String(val ?? "").trim();
+      if (!s) return "";
+      if (s.toLowerCase() === "qris") return "QRIS";
+      return s.replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    function parseDateObj(val) {
+      if (!val) return null;
+      const s = String(val).trim();
+      const ymd = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (ymd) return new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function formatTanggalIndo(val) {
+      if (!val) return "-";
+      const d = parseDateObj(val);
+      if (!d) return String(val).trim();
+      return new Intl.DateTimeFormat("id-ID", {
+        day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta"
+      }).format(d);
+    }
+
+    function toInputDate(val) {
+      const d = parseDateObj(val) || new Date();
+      return new Intl.DateTimeFormat("en-CA", {
+        year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Jakarta"
+      }).format(d);
+    }
+
+    function parseKeteranganParts(rawKet) {
+      const s = String(rawKet ?? "").trim();
+      if (!s) return { metode: "Tunai", catatan: DEFAULT_CATATAN, badge: "" };
+      const split = s.match(/^(tunai|transfer|qris)\s*[-–—]\s*(.+)$/i);
+      if (split) {
+        const m = formatTitle(split[1]);
+        return { metode: m, catatan: split[2].trim(), badge: m };
+      }
+      if (/^(tunai|transfer|qris)$/i.test(s)) {
+        const m = formatTitle(s);
+        return { metode: m, catatan: DEFAULT_CATATAN, badge: m };
+      }
+      return { metode: "Lainnya", catatan: s, badge: "" };
+    }
+
+    function formatReceiptKeterangan(rawKet) {
+      const s = String(rawKet ?? "").trim();
+      if (!s) return `Tunai - ${DEFAULT_CATATAN}`;
+      if (/^(tunai|transfer|qris)$/i.test(s)) return `${formatTitle(s)} - ${DEFAULT_CATATAN}`;
+      return formatTitle(s);
+    }
+
+    function buildKeterangan() {
+      const metode = document.getElementById("fMetode").value;
+      const catatan = document.getElementById("fCatatan").value.trim() || DEFAULT_CATATAN;
+      return metode === "Lainnya" ? catatan : `${metode} - ${catatan}`;
+    }
+
+    function updateKetPreview() {
+      document.getElementById("ketPreview").textContent = "Tersimpan sebagai: " + buildKeterangan();
+    }
+
+    function extractRows(json) {
+      if (Array.isArray(json)) return json;
+      if (json && Array.isArray(json.data)) return json.data;
+      if (json && Array.isArray(json.records)) return json.records;
+      if (json && Array.isArray(json.rows)) return json.rows;
+      if (json && Array.isArray(json.items)) return json.items;
+      return [];
+    }
+
+    function normalizeRow(r, idx) {
+      const rawKat = String(r.kategori ?? r["Kategori"] ?? "").trim();
+      return {
+        rowIndex: Number(r.rowIndex ?? r.row ?? r.baris ?? (idx + 2)),
+        noKertas: String(r.noKertas ?? r.no_kertas ?? r["No. Kertas"] ?? r["No. Kertas "] ?? "-").trim(),
+        tanggalRaw: r.tanggal ?? r["Tanggal"] ?? "",
+        namaDonatur: String(r.namaDonatur ?? r.nama ?? r["Nama Donatur"] ?? "-").trim(),
+        alamat: String(r.alamat ?? r["Alamat"] ?? "").trim(),
+        nominal: parseNominal(r.nominal ?? r["Nominal"] ?? 0),
+        kategori: rawKat && !/^\d+$/.test(rawKat) ? formatTitle(rawKat) : "Infaq",
+        statusKertas: formatTitle(r.statusKertas ?? r.status ?? r["Status Kertas"] ?? "Disetorkan"),
+        petugas: String(r.petugas ?? r["Petugas"] ?? "-").trim(),
+        keterangan: String(r.keterangan ?? r.metode ?? r["Keterangan"] ?? "").trim()
+      };
+    }
+
+    function suggestNextNoKertas() {
+      let maxNum = 0;
+      allData.forEach((r) => {
+        const m = r.noKertas.match(/FR-(\d+)/i);
+        if (m) maxNum = Math.max(maxNum, Number(m[1]));
+      });
+      return "FR-" + String(maxNum + 1).padStart(4, "0");
+    }
+
+    function resetForm() {
+      editingRow = null;
+      document.getElementById("formTitle").textContent = "Input Donasi Baru";
+      document.getElementById("modeBadge").textContent = "Mode Tambah";
+      document.getElementById("btnSubmit").textContent = "Simpan Data";
+      document.getElementById("btnCancelEdit").classList.add("hidden");
+      document.getElementById("donasiForm").reset();
+      document.getElementById("fNoKertas").value = suggestNextNoKertas();
+      document.getElementById("fTanggal").value = toInputDate(new Date());
+      document.getElementById("fStatus").value = "Disetorkan";
+      document.getElementById("fMetode").value = "Tunai";
+      document.getElementById("fCatatan").value = DEFAULT_CATATAN;
+      document.getElementById("nominalPreview").textContent = "Rp 0";
+      updateKetPreview();
+    }
+
+    function startEdit(r) {
+      editingRow = r;
+      const parts = parseKeteranganParts(r.keterangan);
+      document.getElementById("formTitle").textContent = "Edit Donasi — " + r.noKertas;
+      document.getElementById("modeBadge").textContent = "Mode Edit";
+      document.getElementById("btnSubmit").textContent = "Simpan Perubahan";
+      document.getElementById("btnCancelEdit").classList.remove("hidden");
+
+      document.getElementById("fNoKertas").value = r.noKertas;
+      document.getElementById("fTanggal").value = toInputDate(r.tanggalRaw);
+      document.getElementById("fNama").value = r.namaDonatur;
+      document.getElementById("fAlamat").value = r.alamat;
+      document.getElementById("fNominal").value = r.nominal;
+      document.getElementById("nominalPreview").textContent = formatRupiah(r.nominal);
+      document.getElementById("fStatus").value = r.statusKertas || "Disetorkan";
+      document.getElementById("fPetugas").value = r.petugas === "-" ? "" : r.petugas;
+      document.getElementById("fMetode").value = parts.metode;
+      document.getElementById("fCatatan").value = parts.catatan;
+      updateKetPreview();
+      document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function statusClass(status) {
+      const s = String(status).toLowerCase();
+      if (s.includes("batal")) return "badge-status cancel";
+      if (s.includes("belum") || s.includes("petugas")) return "badge-status warn";
+      return "badge-status";
+    }
+
+    function updateSummary() {
+      const valid = allData.filter((r) => r.statusKertas.toLowerCase() !== "batal");
+      const total = valid.reduce((sum, r) => sum + r.nominal, 0);
+      const cert = Math.floor(total / HARGA_SERTIFIKAT);
+      document.getElementById("statTotalDana").textContent = formatRupiah(total);
+      document.getElementById("statTotalData").textContent = valid.length.toLocaleString("id-ID") + " Data";
+      document.getElementById("statSertifikat").textContent = cert.toLocaleString("id-ID") + " / " + TOTAL_SERTIFIKAT.toLocaleString("id-ID");
+    }
+
+    function applyFilter() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      filteredData = allData.filter((r) => {
+        const matchStatus = st === "SEMUA" || r.statusKertas.toLowerCase() === st.toLowerCase();
+        const matchQuery = !q || [r.noKertas, r.namaDonatur, r.alamat, r.petugas, r.keterangan]
+          .some((f) => String(f).toLowerCase().includes(q));
+        return matchStatus && matchQuery;
+      });
+      const countText = filteredData.length.toLocaleString("id-ID") + " ditampilkan";
+      document.getElementById("donorCount").textContent = countText;
+      document.getElementById("printCountPill").textContent = countText;
+      document.getElementById("printMetaDate").textContent = "Dicetak: " + formatTanggalIndo(new Date());
+      renderDonatur();
+    }
+
+    function renderDonatur() {
+      const box = document.getElementById("donorContainer");
+      if (!filteredData.length) {
+        box.innerHTML = `<div class="empty-state">Belum ada data donatur yang cocok.</div>`;
+        return;
+      }
+
+      if (viewMode === "table") {
+        const rows = filteredData.map((r, i) => `
+          <tr>
+            <td><span class="badge badge-no">${escapeHtml(r.noKertas)}</span></td>
+            <td><strong>${escapeHtml(r.namaDonatur)}</strong></td>
+            <td class="col-nominal">${formatRupiah(r.nominal)}</td>
+            <td><span class="badge ${statusClass(r.statusKertas)}">${escapeHtml(r.statusKertas)}</span></td>
+            <td>${escapeHtml(r.keterangan ? formatTitle(r.keterangan) : "-")}</td>
+            <td style="white-space:nowrap;">${escapeHtml(formatTanggalIndo(r.tanggalRaw))}</td>
+            <td>${escapeHtml(r.petugas)}</td>
+            <td style="min-width:190px;">${escapeHtml(r.alamat || "-")}</td>
+            <td class="col-actions" style="white-space:nowrap;">
+              <button type="button" class="btn-small teal" data-action="receipt" data-idx="${i}">Kuitansi</button>
+              <button type="button" class="btn-small blue" data-action="edit" data-idx="${i}">Edit</button>
+              <button type="button" class="btn-small red" data-action="delete" data-idx="${i}">Hapus</button>
+            </td>
+          </tr>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="donor-table-wrap">
+            <table class="donor-table">
+              <thead>
+                <tr>
+                  <th>No. Kertas</th><th>Nama Donatur</th><th>Nominal</th><th>Status</th>
+                  <th>Keterangan</th><th>Tanggal</th><th>Petugas</th><th>Alamat</th><th class="col-actions">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = `<div class="donor-list-wrap">` + filteredData.map((r, i) => {
+        const parts = parseKeteranganParts(r.keterangan);
+        const longAddr = r.alamat.length > 52;
+        return `
+          <article class="donor-card">
+            <div class="donor-head">
+              <div class="badge-row">
+                <span class="badge badge-no">${escapeHtml(r.noKertas)}</span>
+                <span class="badge ${statusClass(r.statusKertas)}">${escapeHtml(r.statusKertas)}</span>
+                ${parts.badge ? `<span class="badge badge-metode">${escapeHtml(parts.badge)}</span>` : ""}
+              </div>
+              <div class="donor-nominal">${formatRupiah(r.nominal)}</div>
+            </div>
+            <div class="donor-name">${escapeHtml(r.namaDonatur)}</div>
+            ${r.alamat ? `
+              <p class="donor-address" data-toggle="addr">${escapeHtml("Alamat: " + r.alamat)}</p>
+              ${longAddr ? `<span class="addr-hint" data-toggle="hint">Lihat alamat lengkap</span>` : ""}
+            ` : `<p class="donor-address" style="font-style:italic;color:#94a3b8;">Alamat belum diisi</p>`}
+            ${parts.catatan && r.keterangan ? `<p class="donor-note">${escapeHtml(parts.catatan)}</p>` : ""}
+            <div class="donor-meta">
+              <span>${escapeHtml(formatTanggalIndo(r.tanggalRaw))}</span>
+              <span>Petugas: ${escapeHtml(r.petugas)}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-small teal" data-action="receipt" data-idx="${i}">🧾 Kuitansi</button>
+              <button type="button" class="btn-small blue" data-action="edit" data-idx="${i}">✎ Edit</button>
+              <button type="button" class="btn-small red" data-action="delete" data-idx="${i}">Hapus</button>
+            </div>
+          </article>`;
+      }).join("") + `</div>`;
+    }
+
+    function populateReceipt(r) {
+      activeReceipt = r;
+      document.getElementById("rcNo").textContent = r.noKertas;
+      document.getElementById("rcTanggal").textContent = formatTanggalIndo(r.tanggalRaw);
+      document.getElementById("rcNama").textContent = r.namaDonatur;
+      document.getElementById("rcAlamat").textContent = r.alamat || "-";
+      document.getElementById("rcKategori").textContent = r.kategori || "Infaq";
+      document.getElementById("rcStatus").textContent = r.statusKertas;
+      document.getElementById("rcKeterangan").textContent = formatReceiptKeterangan(r.keterangan);
+      document.getElementById("rcNominal").textContent = formatRupiah(r.nominal);
+      document.getElementById("rcPetugas").textContent = r.petugas && r.petugas !== "-" ? r.petugas : "Tanda Tangan";
+    }
+
+    function openReceipt(idx = 0) {
+      if (!filteredData.length) {
+        showToast("Belum ada data donatur untuk dibuat kuitansi.");
+        return;
+      }
+      const safeIdx = Math.max(0, Math.min(idx, filteredData.length - 1));
+      const pickerWrap = document.getElementById("receiptPickerWrap");
+      const picker = document.getElementById("receiptSelect");
+
+      if (filteredData.length > 1) {
+        picker.innerHTML = filteredData.map((r, i) =>
+          `<option value="${i}">${escapeHtml(r.noKertas)} — ${escapeHtml(r.namaDonatur)} (${formatRupiah(r.nominal)})</option>`
+        ).join("");
+        picker.value = String(safeIdx);
+        pickerWrap.classList.remove("hidden");
+      } else {
+        pickerWrap.classList.add("hidden");
+      }
+
+      populateReceipt(filteredData[safeIdx]);
+      document.getElementById("receiptModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").classList.add("hidden");
+      document.body.classList.remove("printing-receipt");
+      document.body.style.overflow = "";
+    }
+
+    function printReceipt() {
+      document.body.classList.add("printing-receipt");
+      window.print();
+    }
+
+    function downloadReceiptPDF() {
+      if (!activeReceipt) return;
+      const safeNo = activeReceipt.noKertas.replace(/[^\w\-]/g, "_") || "Donasi";
+      const el = document.getElementById("receiptPaper");
+      if (typeof html2pdf === "undefined") {
+        showToast("Dialihkan ke menu Simpan PDF browser...");
+        printReceipt();
+        return;
+      }
+      const btn = document.getElementById("btnUnduhKuitansi");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+      html2pdf().set({
+        margin: 10,
+        filename: `Kuitansi-${safeNo}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+        jsPDF: { unit: "mm", format: "a5", orientation: "portrait" }
+      }).from(el).save()
+        .then(() => showToast(`Kuitansi-${safeNo}.pdf berhasil diunduh.`))
+        .catch(() => {
+          showToast("Dialihkan ke menu Simpan PDF browser...");
+          printReceipt();
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.textContent = "⬇ Unduh PDF";
+        });
+    }
+
+    function csvCell(val) {
+      let s = String(val ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function downloadCSV() {
+      if (!filteredData.length) {
+        showToast("Belum ada data untuk diunduh.");
+        return;
+      }
+      const header = ["No. Kertas", "Tanggal", "Nama Donatur", "Alamat", "Nominal", "Status Kertas", "Petugas", "Keterangan"];
+      const lines = [header.map(csvCell).join(",")];
+      let total = 0;
+
+      filteredData.forEach((r) => {
+        total += r.nominal;
+        lines.push([
+          r.noKertas,
+          formatTanggalIndo(r.tanggalRaw),
+          r.namaDonatur,
+          r.alamat,
+          r.nominal,
+          r.statusKertas,
+          r.petugas,
+          r.keterangan ? formatTitle(r.keterangan) : ""
+        ].map(csvCell).join(","));
+      });
+
+      lines.push(["TOTAL", "", `${filteredData.length} Donatur`, "", total, "", "", ""].map(csvCell).join(","));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const tgl = new Date().toISOString().slice(0, 10);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Daftar-Donatur-Masjid-Al-Hidayah-${tgl}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function loadData(keepForm) {
+      const btn = document.getElementById("btnRefresh");
+      btn.disabled = true;
+      btn.textContent = "Memuat...";
+      try {
+        const res = await fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const json = await res.json();
+        allData = extractRows(json)
+          .map(normalizeRow)
+          .filter((r) => r.noKertas !== "-" || r.namaDonatur !== "-");
+        updateSummary();
+        applyFilter();
+        if (!keepForm && !editingRow) resetForm();
+      } catch (err) {
+        document.getElementById("donorContainer").innerHTML = `<div class="empty-state">Gagal memuat data dari Google Sheets.</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "↻ Perbarui";
+      }
+    }
+
+    async function sendAction(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let json = null;
+      try { json = JSON.parse(text); } catch (_) {}
+      if (json && (json.status === "error" || json.ok === false || json.success === false)) {
+        throw new Error(json.message || json.error || "Permintaan ditolak server.");
+      }
+      return json || { ok: true };
+    }
+
+    async function handleDelete(r) {
+      if (!confirm(`Hapus data ${r.noKertas} atas nama "${r.namaDonatur}" (${formatRupiah(r.nominal)})?`)) return;
+      try {
+        await sendAction({
+          action: "delete",
+          pin: sessionStorage.getItem("admin_pin") || ADMIN_PIN,
+          rowIndex: r.rowIndex,
+          noKertas: r.noKertas
+        });
+        showToast("Data berhasil dihapus.");
+        await loadData(false);
+      } catch (err) {
+        alert("Gagal menghapus: " + err.message);
+      }
+    }
+
+    function unlockApp() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("adminApp").classList.remove("hidden");
+      loadData(false);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        sessionStorage.setItem("admin_pin", val);
+        unlockApp();
+      } else {
+        document.getElementById("loginErr").textContent = "PIN salah. Silakan coba lagi.";
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      sessionStorage.removeItem("admin_pin");
+      document.getElementById("adminApp").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("pinInput").value = "";
+    });
+
+    document.getElementById("donasiForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmit");
+      const isEdit = Boolean(editingRow);
+      const payload = {
+        action: isEdit ? "edit" : "add",
+        pin: sessionStorage.getItem("admin_pin") || ADMIN_PIN,
+        rowIndex: isEdit ? editingRow.rowIndex : undefined,
+        noKertasOld: isEdit ? editingRow.noKertas : undefined,
+        noKertas: document.getElementById("fNoKertas").value.trim(),
+        tanggal: document.getElementById("fTanggal").value,
+        namaDonatur: document.getElementById("fNama").value.trim(),
+        alamat: document.getElementById("fAlamat").value.trim(),
+        nominal: parseNominal(document.getElementById("fNominal").value),
+        statusKertas: document.getElementById("fStatus").value,
+        petugas: document.getElementById("fPetugas").value.trim(),
+        keterangan: buildKeterangan()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+      try {
+        await sendAction(payload);
+        showToast(isEdit ? "Perubahan berhasil disimpan." : "Donasi baru berhasil ditambahkan.");
+        resetForm();
+        await loadData(true);
+      } catch (err) {
+        alert("Gagal menyimpan: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = editingRow ? "Simpan Perubahan" : "Simpan Data";
+      }
+    });
+
+    document.getElementById("donorContainer").addEventListener("click", (e) => {
+      const toggleEl = e.target.closest("[data-toggle]");
+      if (toggleEl) {
+        const card = toggleEl.closest(".donor-card");
+        if (!card) return;
+        const addr = card.querySelector(".donor-address");
+        const hint = card.querySelector(".addr-hint");
+        if (!addr) return;
+        const open = addr.classList.toggle("expanded");
+        if (hint) hint.textContent = open ? "Tutup alamat" : "Lihat alamat lengkap";
+        return;
+      }
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      const idx = Number(actionBtn.dataset.idx);
+      const row = filteredData[idx];
+      if (!row) return;
+      const action = actionBtn.dataset.action;
+      if (action === "receipt") openReceipt(idx);
+      if (action === "edit") startEdit(row);
+      if (action === "delete") handleDelete(row);
+    });
+
+    document.getElementById("fNominal").addEventListener("input", (e) => {
+      document.getElementById("nominalPreview").textContent = formatRupiah(e.target.value);
+    });
+    document.getElementById("fMetode").addEventListener("change", updateKetPreview);
+    document.getElementById("fCatatan").addEventListener("input", updateKetPreview);
+    document.getElementById("btnAutoNo").addEventListener("click", () => {
+      document.getElementById("fNoKertas").value = suggestNextNoKertas();
+    });
+    document.getElementById("btnCancelEdit").addEventListener("click", resetForm);
+    document.getElementById("searchInput").addEventListener("input", applyFilter);
+    document.getElementById("statusFilter").addEventListener("change", applyFilter);
+    document.getElementById("btnRefresh").addEventListener("click", () => loadData(true));
+
+    document.getElementById("btnViewCard").addEventListener("click", () => {
+      viewMode = "card";
+      document.getElementById("btnViewCard").classList.add("active");
+      document.getElementById("btnViewTable").classList.remove("active");
+      renderDonatur();
+    });
+    document.getElementById("btnViewTable").addEventListener("click", () => {
+      viewMode = "table";
+      document.getElementById("btnViewTable").classList.add("active");
+      document.getElementById("btnViewCard").classList.remove("active");
+      renderDonatur();
+    });
+
+    document.getElementById("btnDownloadCSV").addEventListener("click", downloadCSV);
+    document.getElementById("btnDownloadPDF").addEventListener("click", () => {
+      document.body.classList.remove("printing-receipt");
+      window.print();
+    });
+    document.getElementById("btnOpenReceiptToolbar").addEventListener("click", () => openReceipt(0));
+    document.getElementById("receiptSelect").addEventListener("change", (e) => {
+      const row = filteredData[Number(e.target.value)];
+      if (row) populateReceipt(row);
+    });
+    document.getElementById("btnCloseModal").addEventListener("click", closeReceipt);
+    document.getElementById("btnCloseModalTop").addEventListener("click", closeReceipt);
+    document.getElementById("receiptModal").addEventListener("click", (e) => {
+      if (e.target.id === "receiptModal") closeReceipt();
+    });
+    document.getElementById("btnUnduhKuitansi").addEventListener("click", downloadReceiptPDF);
+    document.getElementById("btnCetakKuitansi").addEventListener("click", printReceipt);
+    window.addEventListener("afterprint", () => document.body.classList.remove("printing-receipt"));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("receiptModal").classList.contains("hidden")) closeReceipt();
+    });
+
+    if (sessionStorage.getItem("admin_pin") === ADMIN_PIN) unlockApp();
+  </script>
+</body>
+</html>
