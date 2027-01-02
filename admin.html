@@ -1,36 +1,134 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="blue">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Infaq — Masjid Al-Hidayah Kav. Suka Damai</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#eef4ff" />
+  <title>Admin Infaq — Masjid Al-Hidayah Kavling Suka Damai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <style>
+    :root,
+    html[data-theme="blue"] {
+      --bg-base: #eef4ff;
+      --bg-mesh:
+        radial-gradient(64% 48% at 10% 6%, rgba(147, 197, 253, 0.56) 0%, rgba(147, 197, 253, 0) 68%),
+        radial-gradient(60% 46% at 90% 12%, rgba(191, 219, 254, 0.62) 0%, rgba(191, 219, 254, 0) 70%),
+        radial-gradient(70% 56% at 50% 60%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(56% 48% at 84% 92%, rgba(199, 210, 254, 0.52) 0%, rgba(199, 210, 254, 0) 70%),
+        linear-gradient(168deg, #e7f0ff 0%, #f4f8ff 50%, #e4ecfc 100%);
+      --accent: #007aff;
+      --accent-dark: #004999;
+      --accent-deep: #0a2e5c;
+      --accent-soft: rgba(0, 122, 255, 0.10);
+      --accent-soft-solid: #edf5ff;
+      --accent-border: rgba(0, 122, 255, 0.24);
+      --accent-ring: rgba(0, 122, 255, 0.18);
+      --hero-grad: linear-gradient(150deg, rgba(10, 46, 92, 0.94) 0%, rgba(0, 98, 204, 0.90) 54%, rgba(0, 122, 255, 0.88) 100%);
+      --hero-shadow: 0 22px 46px -16px rgba(0, 98, 204, 0.34);
+      --btn-grad: linear-gradient(180deg, #1a88ff 0%, #006ee6 100%);
+      --btn-shadow: rgba(0, 110, 230, 0.34);
+      --seg-active: linear-gradient(180deg, #007aff 0%, #0062cc 100%);
+      --badge-metode-bg: rgba(224, 231, 255, 0.92);
+      --badge-metode-text: #3730a3;
+      --btn-receipt-bg: linear-gradient(180deg, rgba(239, 246, 255, 0.95) 0%, rgba(219, 234, 254, 0.85) 100%);
+      --btn-receipt-text: #1d4ed8;
+      --btn-receipt-border: rgba(59, 130, 246, 0.28);
+      --cancel-bg: rgba(254, 226, 226, 0.94);
+      --cancel-text: #b91c1c;
+      --shadow-tint: rgba(10, 46, 92, 0.11);
+      --modal-backdrop: rgba(15, 23, 42, 0.32);
+      --toast-bg: rgba(15, 23, 42, 0.90);
+      --scroll-thumb: rgba(0, 122, 255, 0.26);
+    }
+
+    html[data-theme="gray"] {
+      --bg-base: #f2f2f7;
+      --bg-mesh:
+        radial-gradient(64% 48% at 12% 8%, rgba(209, 213, 219, 0.54) 0%, rgba(209, 213, 219, 0) 68%),
+        radial-gradient(60% 46% at 88% 14%, rgba(229, 229, 234, 0.72) 0%, rgba(229, 229, 234, 0) 70%),
+        radial-gradient(70% 56% at 50% 60%, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(56% 48% at 82% 92%, rgba(203, 213, 225, 0.48) 0%, rgba(203, 213, 225, 0) 70%),
+        linear-gradient(168deg, #ededf2 0%, #f6f6f9 50%, #e7e7ee 100%);
+      --accent: #48484a;
+      --accent-dark: #1c1c1e;
+      --accent-deep: #1c1c1e;
+      --accent-soft: rgba(72, 72, 74, 0.10);
+      --accent-soft-solid: #f2f2f7;
+      --accent-border: rgba(72, 72, 74, 0.22);
+      --accent-ring: rgba(72, 72, 74, 0.16);
+      --hero-grad: linear-gradient(150deg, rgba(28, 28, 30, 0.95) 0%, rgba(58, 58, 60, 0.91) 56%, rgba(99, 99, 102, 0.89) 100%);
+      --hero-shadow: 0 22px 46px -16px rgba(28, 28, 30, 0.34);
+      --btn-grad: linear-gradient(180deg, #525255 0%, #2c2c2e 100%);
+      --btn-shadow: rgba(28, 28, 30, 0.28);
+      --seg-active: linear-gradient(180deg, #48484a 0%, #2c2c2e 100%);
+      --badge-metode-bg: rgba(229, 229, 234, 0.95);
+      --badge-metode-text: #3a3a3c;
+      --btn-receipt-bg: linear-gradient(180deg, rgba(244, 244, 246, 0.96) 0%, rgba(229, 229, 234, 0.88) 100%);
+      --btn-receipt-text: #1c1c1e;
+      --btn-receipt-border: rgba(72, 72, 74, 0.24);
+      --cancel-bg: rgba(254, 226, 226, 0.92);
+      --cancel-text: #991b1b;
+      --shadow-tint: rgba(28, 28, 30, 0.09);
+      --modal-backdrop: rgba(28, 28, 30, 0.36);
+      --toast-bg: rgba(28, 28, 30, 0.92);
+      --scroll-thumb: rgba(72, 72, 74, 0.28);
+    }
+
+    html[data-theme="red"] {
+      --bg-base: #fff2f2;
+      --bg-mesh:
+        radial-gradient(64% 48% at 10% 8%, rgba(254, 202, 202, 0.56) 0%, rgba(254, 202, 202, 0) 68%),
+        radial-gradient(60% 46% at 90% 14%, rgba(254, 226, 226, 0.68) 0%, rgba(254, 226, 226, 0) 70%),
+        radial-gradient(70% 56% at 50% 60%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(56% 48% at 84% 92%, rgba(252, 165, 165, 0.36) 0%, rgba(252, 165, 165, 0) 70%),
+        linear-gradient(168deg, #ffeded 0%, #fff7f7 50%, #fce8e8 100%);
+      --accent: #dc2626;
+      --accent-dark: #991b1b;
+      --accent-deep: #641010;
+      --accent-soft: rgba(220, 38, 38, 0.09);
+      --accent-soft-solid: #fef2f2;
+      --accent-border: rgba(220, 38, 38, 0.22);
+      --accent-ring: rgba(220, 38, 38, 0.16);
+      --hero-grad: linear-gradient(150deg, rgba(100, 16, 16, 0.94) 0%, rgba(185, 28, 28, 0.90) 56%, rgba(220, 38, 38, 0.88) 100%);
+      --hero-shadow: 0 22px 46px -16px rgba(185, 28, 28, 0.34);
+      --btn-grad: linear-gradient(180deg, #ef4444 0%, #c81e1e 100%);
+      --btn-shadow: rgba(200, 30, 30, 0.32);
+      --seg-active: linear-gradient(180deg, #dc2626 0%, #a91b1b 100%);
+      --badge-metode-bg: rgba(241, 245, 249, 0.95);
+      --badge-metode-text: #334155;
+      --btn-receipt-bg: linear-gradient(180deg, rgba(254, 242, 242, 0.96) 0%, rgba(254, 226, 226, 0.86) 100%);
+      --btn-receipt-text: #991b1b;
+      --btn-receipt-border: rgba(220, 38, 38, 0.24);
+      --cancel-bg: rgba(226, 232, 240, 0.95);
+      --cancel-text: #475569;
+      --shadow-tint: rgba(127, 29, 29, 0.11);
+      --modal-backdrop: rgba(38, 12, 12, 0.34);
+      --toast-bg: rgba(69, 10, 10, 0.92);
+      --scroll-thumb: rgba(220, 38, 38, 0.26);
+    }
+
     :root {
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
-      --emerald: #059669;
-      --emerald-dark: #047857;
-      --teal: #0f766e;
       --danger: #dc2626;
       --text: #0f172a;
       --muted: #64748b;
-      --line: rgba(148, 163, 184, 0.24);
-      --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+      --line: rgba(148, 163, 184, 0.20);
+      --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
       --shadow-glass:
         inset 0 1px 0 rgba(255, 255, 255, 0.96),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.38),
-        0 14px 36px -12px rgba(6, 78, 59, 0.12),
-        0 3px 10px -2px rgba(15, 23, 42, 0.04);
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+        0 18px 42px -18px var(--shadow-tint),
+        0 2px 8px -2px rgba(15, 23, 42, 0.04);
       --shadow-soft:
         inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        0 6px 18px -6px rgba(6, 78, 59, 0.08);
+        0 6px 18px -8px var(--shadow-tint);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { width: 100%; scroll-behavior: smooth; }
 
     body {
@@ -43,9 +141,11 @@
       font-family: var(--font-ui);
       -webkit-font-smoothing: antialiased;
       color: var(--text);
-      background-color: #eaf8f1;
-      line-height: 1.5;
+      background-color: var(--bg-base);
+      line-height: 1.48;
+      letter-spacing: -0.011em;
       overflow-x: hidden;
+      transition: background-color 0.35s var(--ease-ios);
     }
 
     body::before {
@@ -54,25 +154,78 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background:
-        radial-gradient(62% 48% at 12% 8%, rgba(167, 243, 208, 0.72) 0%, rgba(167, 243, 208, 0) 68%),
-        radial-gradient(58% 46% at 88% 14%, rgba(153, 246, 228, 0.62) 0%, rgba(153, 246, 228, 0) 70%),
-        radial-gradient(65% 55% at 50% 62%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 74%),
-        radial-gradient(55% 48% at 82% 90%, rgba(167, 243, 208, 0.58) 0%, rgba(167, 243, 208, 0) 70%),
-        linear-gradient(165deg, #dff6eb 0%, #effbf5 48%, #d8f2e7 100%);
+      background: var(--bg-mesh);
     }
 
-    h1, h2, h3 {
-      font-family: var(--font-display);
-      letter-spacing: -0.025em;
-    }
-
+    h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.028em; }
     .hidden { display: none !important; }
+    .svg-ico { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* Shared Top Theme Bar */
+    .theme-bar {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: max(16px, env(safe-area-inset-top));
+    }
+
+    .seg-control {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-soft);
+      gap: 2px;
+    }
+
+    .seg-thumb {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--seg-active);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px -4px var(--btn-shadow);
+      transition: transform 0.36s var(--ease-ios), width 0.36s var(--ease-ios), background 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 0.28s var(--ease-ios);
+    }
+
+    .seg-btn.active { color: #ffffff; }
+    .swatch { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75); flex-shrink: 0; }
+    .swatch-blue { background: #007aff; }
+    .swatch-gray { background: #525255; }
+    .swatch-red { background: #dc2626; }
 
     /* Login */
     .login-wrap {
       width: 100%;
-      min-height: 100vh;
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -81,19 +234,20 @@
 
     .login-card {
       width: 100%;
-      max-width: 360px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(240, 253, 248, 0.72) 100%);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border-radius: 28px;
+      max-width: 365px;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-radius: 30px;
       padding: 28px 22px;
       text-align: center;
       box-shadow: var(--shadow-glass);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.94);
     }
 
     .login-card h1 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
-    .login-card p { margin: 0 0 18px; font-size: 12.5px; color: var(--muted); }
+    .login-card .login-sub { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--accent-dark); }
+    .login-card .login-wm { margin: 0 0 18px; font-size: 11px; color: var(--muted); }
 
     .pin-input {
       width: 100%;
@@ -104,26 +258,22 @@
       letter-spacing: 0.35em;
       padding: 12px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.90);
       margin-bottom: 12px;
       outline: none;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
     }
 
-    .pin-input:focus {
-      border-color: rgba(16, 185, 129, 0.65);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
-    }
-
+    .pin-input:focus { border-color: var(--accent-border); box-shadow: 0 0 0 4px var(--accent-ring); }
     .login-err { font-size: 12px; color: var(--danger); margin-top: 8px; min-height: 16px; }
 
-    /* Centered App Shell */
+    /* App Shell */
     .app-shell {
       width: 100%;
       max-width: 780px;
       margin: 0 auto;
-      padding: 18px 14px 48px;
+      padding: 14px 14px max(48px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -132,37 +282,43 @@
 
     .app-shell > header,
     .app-shell > section,
-    .app-shell > .print-header {
-      width: 100%;
-    }
+    .app-shell > .footer-note,
+    .app-shell > .print-header { width: 100%; }
 
     .topbar {
-      background: linear-gradient(145deg, rgba(6, 95, 70, 0.92) 0%, rgba(5, 150, 105, 0.86) 56%, rgba(13, 148, 136, 0.88) 100%);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      background: var(--hero-grad);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       color: #ffffff;
-      border-radius: 28px;
-      padding: 20px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 32px;
+      padding: 24px 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.30);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.4),
-        0 18px 40px -14px rgba(6, 95, 70, 0.32);
+      gap: 6px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), var(--hero-shadow);
     }
 
-    .topbar h1 { margin: 0; font-size: 19px; font-weight: 800; }
-    .topbar small { display: block; font-size: 12px; opacity: 0.9; margin-top: 2px; }
+    .topbar h1 { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+    .topbar .t-main { font-size: 20px; font-weight: 800; line-height: 1.22; }
+    .topbar .t-prog { font-size: 16px; font-weight: 700; opacity: 0.96; }
 
-    .topbar-actions {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .hero-watermark {
+      margin: 4px 0 2px;
+      display: inline-flex;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
     }
+
+    .topbar-addr { margin: 0 0 8px; font-size: 11.5px; opacity: 0.88; max-width: 500px; line-height: 1.44; }
+    .topbar-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
     .btn-ghost-light {
       font-family: var(--font-ui);
@@ -171,23 +327,23 @@
       color: #ffffff;
       text-decoration: none;
       background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.30);
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s var(--ease-glass);
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-ios);
     }
 
-    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+    .btn-ghost-light:active { transform: scale(0.95); }
 
     .glass-card {
       position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.58) 52%, rgba(240, 253, 248, 0.68) 100%);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      border-radius: 28px;
-      padding: 20px 18px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.62) 55%, rgba(255, 255, 255, 0.74) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      border-radius: 30px;
+      padding: 22px 18px;
       box-shadow: var(--shadow-glass);
       overflow: hidden;
     }
@@ -196,33 +352,27 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 18px;
-      right: 18px;
+      left: 24px;
+      right: 24px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
       pointer-events: none;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat-box {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 253, 248, 0.8) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      border-radius: 18px;
-      padding: 12px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 13px 12px;
       text-align: center;
       box-shadow: var(--shadow-soft);
     }
 
-    .stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .stat-value { font-family: var(--font-display); font-size: 17px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .stat-value.emerald { color: var(--emerald-dark); }
+    .stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.055em; color: var(--muted); }
+    .stat-value { font-family: var(--font-display); font-size: 17.5px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-value.accent { color: var(--accent-dark); }
 
-    /* Centered Titles */
     .card-title {
       margin: 0 0 14px;
       font-size: 17px;
@@ -242,20 +392,14 @@
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(236, 253, 245, 0.85);
-      border: 1px solid rgba(110, 231, 183, 0.65);
-      color: var(--emerald-dark);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-dark);
       font-variant-numeric: tabular-nums;
     }
 
     /* Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 12px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 12px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 12px; font-weight: 600; color: #334155; }
@@ -264,49 +408,48 @@
     .ctrl {
       width: 100%;
       font-family: var(--font-ui);
-      font-size: 13.5px;
-      padding: 10px 13px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      background: rgba(255, 255, 255, 0.84);
+      font-size: 14px;
+      padding: 10.5px 14px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--text);
       outline: none;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 10px -6px rgba(6, 78, 59, 0.08);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -8px var(--shadow-tint);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
     }
 
-    .ctrl:focus {
-      background: rgba(255, 255, 255, 0.96);
-      border-color: rgba(16, 185, 129, 0.6);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
-    }
-
-    .field-hint { font-size: 11px; font-style: italic; color: var(--emerald-dark); min-height: 15px; }
+    .ctrl:focus { background: rgba(255, 255, 255, 0.98); border-color: var(--accent-border); box-shadow: 0 0 0 4px var(--accent-ring); }
+    .field-hint { font-size: 11px; font-style: italic; color: var(--accent-dark); min-height: 15px; }
 
     .btn-primary {
       font-family: var(--font-ui);
       font-size: 13.5px;
       font-weight: 700;
       padding: 11px 18px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: var(--btn-grad);
       color: #ffffff;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 18px -6px rgba(5, 150, 105, 0.38);
-      transition: transform 0.2s var(--ease-glass);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px -8px var(--btn-shadow);
+      transition: transform 0.22s var(--ease-ios);
     }
 
-    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:active { transform: scale(0.96); }
 
     .btn-secondary {
       font-family: var(--font-ui);
       font-size: 13px;
       font-weight: 600;
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: 1px solid rgba(255, 255, 255, 0.94);
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       color: #334155;
       cursor: pointer;
       box-shadow: var(--shadow-soft);
@@ -319,101 +462,51 @@
       padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: #334155;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.18s var(--ease-glass);
-    }
-
-    .btn-small:active { transform: scale(0.96); }
-    .btn-small.teal { background: rgba(236, 253, 245, 0.95); border-color: rgba(45, 212, 191, 0.65); color: #0f766e; }
-    .btn-small.blue { background: rgba(239, 246, 255, 0.95); border-color: #bfdbfe; color: #1d4ed8; }
-    .btn-small.red { background: rgba(254, 242, 242, 0.95); border-color: #fecaca; color: var(--danger); }
-
-    .form-actions {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* Filter & Centered 3-Button Toolbar */
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 9px;
-      margin: 10px 0 12px;
-    }
-
-    .donor-toolbar {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .view-toggle {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 3px;
-      box-shadow: var(--shadow-soft);
+      gap: 4px;
+      transition: transform 0.18s var(--ease-ios);
     }
 
-    .download-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-      width: 100%;
-    }
+    .btn-small:active { transform: scale(0.94); }
+    .btn-small.receipt { background: var(--btn-receipt-bg); border-color: var(--btn-receipt-border); color: var(--btn-receipt-text); }
+    .btn-small.edit { background: var(--accent-soft-solid); border-color: var(--accent-border); color: var(--accent-dark); }
+    .btn-small.del { background: rgba(254, 242, 242, 0.95); border-color: #fecaca; color: #b91c1c; }
+
+    .form-actions { display: flex; justify-content: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    /* Filter & Centered 3-Button Toolbar */
+    .filter-row { display: grid; grid-template-columns: 1fr auto; gap: 9px; margin: 10px 0 14px; }
+    .donor-toolbar { display: flex; flex-direction: column; align-items: center; gap: 11px; margin-bottom: 14px; }
+    .download-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; width: 100%; }
 
     .btn-pill {
       font-family: var(--font-ui);
       font-size: 12px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 8.5px 14px;
       border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #334155;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft-solid);
+      color: var(--accent-dark);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       white-space: nowrap;
-      transition: transform 0.2s var(--ease-glass), background-color 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 16px -10px var(--shadow-tint);
+      transition: transform 0.22s var(--ease-ios), background-color 0.22s ease;
     }
 
-    .btn-pill:active { transform: scale(0.97); }
-    .view-toggle .btn-pill.active {
-      background: linear-gradient(145deg, #0f766e 0%, #065f46 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 14px -5px rgba(15, 118, 110, 0.42);
-    }
+    .btn-pill:active { transform: scale(0.96); }
+    .btn-pill.receipt { background: var(--btn-receipt-bg); border-color: var(--btn-receipt-border); color: var(--btn-receipt-text); }
 
-    .btn-download {
-      background: linear-gradient(155deg, rgba(236, 253, 245, 0.92) 0%, rgba(209, 250, 229, 0.72) 100%);
-      border-color: rgba(110, 231, 183, 0.72);
-      color: var(--emerald-dark);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 14px -8px rgba(5, 150, 105, 0.28);
-    }
-
-    .btn-download.receipt {
-      background: linear-gradient(155deg, rgba(240, 253, 250, 0.95) 0%, rgba(204, 251, 241, 0.78) 100%);
-      border-color: rgba(45, 212, 191, 0.65);
-      color: #0f766e;
-    }
-
-    /* Donor List & Cards */
+    /* List & Cards */
     .donor-list-wrap {
       max-height: 500px;
       overflow-y: auto;
@@ -422,48 +515,36 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      padding: 2px 3px 4px;
+      padding: 2px 3px 6px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(5, 150, 105, 0.28) transparent;
+      scrollbar-color: var(--scroll-thumb) transparent;
     }
 
     .donor-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 253, 251, 0.76) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      border-radius: 20px;
-      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      padding: 14px 15px;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.24s var(--ease-glass), box-shadow 0.24s var(--ease-glass);
+      transition: transform 0.26s var(--ease-ios);
     }
 
-    .donor-card:hover { transform: translateY(-1px); }
-
-    .donor-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .donor-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
     .badge-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
 
     .badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-    .badge-no { background: rgba(241, 245, 249, 0.9); color: #334155; font-variant-numeric: tabular-nums; }
-    .badge-status { background: rgba(209, 250, 229, 0.92); color: #047857; }
-    .badge-status.warn { background: rgba(254, 243, 199, 0.95); color: #b45309; }
-    .badge-status.cancel { background: rgba(254, 226, 226, 0.95); color: #b91c1c; }
-    .badge-metode { background: rgba(224, 242, 254, 0.92); color: #0369a1; }
+    .badge-no { background: rgba(241, 245, 249, 0.92); color: #334155; font-variant-numeric: tabular-nums; }
+    .badge-status { background: var(--accent-soft); color: var(--accent-dark); }
+    .badge-status.warn { background: rgba(254, 243, 199, 0.94); color: #b45309; }
+    .badge-status.cancel { background: var(--cancel-bg); color: var(--cancel-text); }
+    .badge-metode { background: var(--badge-metode-bg); color: var(--badge-metode-text); }
 
-    .donor-nominal { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums; margin-left: auto; }
-    .donor-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin: 0 0 3px; }
+    .donor-nominal { font-family: var(--font-display); font-size: 16.5px; font-weight: 800; color: var(--accent-dark); font-variant-numeric: tabular-nums; margin-left: auto; }
+    .donor-name { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; margin: 0 0 3px; }
 
-    .donor-address {
-      font-size: 12.5px;
-      color: #475569;
-      margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
+    .donor-address { font-size: 12.5px; color: #475569; margin: 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
     .donor-address.expanded { display: block; overflow: visible; }
-    .addr-hint { font-size: 11px; font-style: italic; color: var(--emerald); cursor: pointer; display: inline-block; margin-top: 2px; }
+    .addr-hint { font-size: 11px; font-style: italic; color: var(--accent); cursor: pointer; display: inline-block; margin-top: 2px; }
     .donor-note { margin: 4px 0 0; font-size: 11.5px; font-style: italic; color: var(--muted); }
 
     .donor-meta {
@@ -472,120 +553,116 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px 12px;
-      margin-top: 9px;
+      margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      border-top: 1px dashed rgba(148, 163, 184, 0.30);
       font-size: 11.5px;
       color: var(--muted);
     }
 
-    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 
     .donor-table-wrap {
       max-height: 500px;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
       box-shadow: var(--shadow-soft);
     }
 
     .donor-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 12px; }
     .donor-table th, .donor-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .donor-table th { position: sticky; top: 0; background: rgba(236, 253, 245, 0.96); color: #065f46; font-weight: 700; white-space: nowrap; z-index: 1; }
-    .col-nominal { font-weight: 700; color: var(--emerald); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .donor-table th { position: sticky; top: 0; background: var(--accent-soft-solid); color: var(--accent-deep); font-weight: 700; white-space: nowrap; z-index: 1; }
+    .col-nominal { font-weight: 700; color: var(--accent-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    /* Smooth Frosted Receipt Modal */
+    .footer-note { text-align: center; font-size: 12px; font-weight: 600; color: #475569; padding: 2px 10px 0; }
+
+    /* iOS Sheet Receipt Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 78, 59, 0.28);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 100;
-      animation: fadeOverlay 0.22s ease both;
+      animation: fadeOverlay 0.24s var(--ease-ios) both;
     }
 
     @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes glassPop {
-      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    @keyframes sheetDesktop {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes sheetMobile { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
     .modal-shell {
       width: 100%;
       max-width: 430px;
       max-height: 92vh;
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 28px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 28px 60px -16px rgba(6, 78, 59, 0.32);
-      animation: glassPop 0.3s var(--ease-glass) both;
+      box-shadow: 0 32px 68px -18px rgba(15, 23, 42, 0.34);
+      animation: sheetDesktop 0.34s var(--ease-ios) both;
     }
 
-    .modal-head {
-      padding: 13px 16px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-
+    .sheet-grabber { display: none; width: 38px; height: 4.5px; border-radius: 999px; background: #cbd5e1; margin: 9px auto 2px; flex-shrink: 0; }
+    .modal-head { padding: 13px 16px; border-bottom: 1px solid rgba(226, 232, 240, 0.8); display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; }
+    .modal-head-title { display: inline-flex; align-items: center; gap: 7px; }
     .modal-close { border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; color: #334155; }
     .receipt-picker-wrap { padding: 10px 16px 0; }
     .receipt-picker-wrap label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     .modal-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 16px 14px; }
 
-    .receipt-paper { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px 18px; color: #0f172a; }
-    .receipt-icon { width: 50px; height: 50px; margin: 0 auto 10px; border-radius: 14px; background: #e6f7ef; border: 1px solid #a7f3d0; display: flex; align-items: center; justify-content: center; }
+    .receipt-paper { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px 18px; color: #0f172a; }
+    .receipt-icon { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 15px; background: var(--accent-soft-solid); border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; }
     .receipt-title { margin: 0; text-align: center; font-size: 18px; font-weight: 800; letter-spacing: 0.01em; }
-    .receipt-sub { margin: 3px 0 14px; text-align: center; font-size: 11.5px; color: #64748b; padding-bottom: 12px; border-bottom: 1.5px dashed #cbd5e1; line-height: 1.45; }
+    .receipt-sub { margin: 4px 0 14px; text-align: center; font-size: 11px; color: #64748b; padding-bottom: 12px; border-bottom: 1.5px dashed #cbd5e1; line-height: 1.48; }
 
     .receipt-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; }
     .receipt-row span:first-child { color: #64748b; flex-shrink: 0; }
     .receipt-row strong { text-align: right; color: #0f172a; word-break: break-word; }
 
-    .receipt-nominal-box { margin: 15px 0; padding: 15px 12px; border-radius: 15px; background: #eaf7ee; border: 1px solid #86efac; text-align: center; }
-    .receipt-nominal-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #065f46; text-transform: uppercase; }
-    .receipt-nominal-value { font-family: var(--font-display); font-size: 25px; font-weight: 800; color: #064e3b; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .receipt-nominal-box { margin: 15px 0; padding: 15px 12px; border-radius: 16px; background: var(--accent-soft-solid); border: 1px solid var(--accent-border); text-align: center; }
+    .receipt-nominal-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent-dark); text-transform: uppercase; }
+    .receipt-nominal-value { font-family: var(--font-display); font-size: 25px; font-weight: 800; color: var(--accent-deep); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
     .receipt-sign { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; margin-top: 16px; align-items: end; }
     .receipt-prayer { margin: 0; font-size: 11.5px; font-style: italic; color: #334155; line-height: 1.5; }
     .sign-box { text-align: center; font-size: 11.5px; color: #475569; }
     .sign-line { margin-top: 34px; padding-top: 5px; border-top: 1px solid #94a3b8; font-weight: 700; color: #0f172a; }
 
-    .modal-footer { padding: 12px 14px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; }
+    .modal-footer { padding: 12px 14px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #e2e8f0; background: #f8fafc; display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; }
     .btn-receipt-close, .btn-receipt-pdf, .btn-receipt-print {
-      font-family: var(--font-ui); font-size: 12.5px; padding: 10px 12px; border-radius: 999px; cursor: pointer;
+      font-family: var(--font-ui); font-size: 12.5px; padding: 11px 12px; border-radius: 999px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
     }
-    .btn-receipt-close { font-weight: 600; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 10px 15px; }
-    .btn-receipt-pdf { font-weight: 700; border: none; background: #059669; color: #ffffff; }
-    .btn-receipt-print { font-weight: 700; border: none; background: #064e3b; color: #ffffff; }
+    .btn-receipt-close { font-weight: 600; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 11px 15px; }
+    .btn-receipt-pdf { font-weight: 700; border: none; background: var(--accent); color: #ffffff; }
+    .btn-receipt-print { font-weight: 700; border: none; background: var(--accent-deep); color: #ffffff; }
 
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: max(22px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(6, 78, 59, 0.94);
-      backdrop-filter: blur(10px);
+      background: var(--toast-bg);
+      backdrop-filter: blur(14px);
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.24);
       z-index: 200;
       max-width: 90vw;
       text-align: center;
@@ -598,26 +675,27 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stats-grid .stat-box:last-child { grid-column: 1 / -1; }
       .form-grid { grid-template-columns: 1fr; }
-      .download-actions .btn-pill { font-size: 11.5px; padding: 8px 11px; }
+      .download-actions .btn-pill { font-size: 11.5px; padding: 8px 12px; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-shell { max-width: 100%; border-radius: 28px 28px 0 0; animation: sheetMobile 0.36s var(--ease-ios) both; }
+      .sheet-grabber { display: block; }
       .modal-footer { grid-template-columns: 1fr 1fr; }
       .btn-receipt-close { grid-column: 1 / -1; order: 3; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
 
     @media print {
       body { background: #ffffff !important; display: block !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       body::before { display: none !important; }
 
+      body.printing-receipt .theme-bar,
       body.printing-receipt .app-shell,
       body.printing-receipt .login-wrap,
       body.printing-receipt .modal-head,
+      body.printing-receipt .sheet-grabber,
       body.printing-receipt .receipt-picker-wrap,
       body.printing-receipt .modal-footer,
       body.printing-receipt .toast { display: none !important; }
@@ -627,6 +705,7 @@
       body.printing-receipt .modal-scroll { padding: 0 !important; overflow: visible !important; }
       body.printing-receipt .receipt-paper { border-color: #cbd5e1 !important; }
 
+      body:not(.printing-receipt) .theme-bar,
       body:not(.printing-receipt) .topbar,
       body:not(.printing-receipt) .stats-grid,
       body:not(.printing-receipt) #formCard,
@@ -637,13 +716,14 @@
       body:not(.printing-receipt) .addr-hint,
       body:not(.printing-receipt) .col-actions,
       body:not(.printing-receipt) .card-title,
+      body:not(.printing-receipt) .footer-note,
       body:not(.printing-receipt) .modal-backdrop,
       body:not(.printing-receipt) .toast { display: none !important; }
 
       body:not(.printing-receipt) .app-shell { max-width: 100%; padding: 0; }
-      body:not(.printing-receipt) .print-header { display: block !important; border-top: 5px solid #059669; padding: 12px 0 8px; text-align: center; }
-      body:not(.printing-receipt) .print-header h1 { margin: 0; font-size: 19px; font-weight: 800; }
-      body:not(.printing-receipt) .print-header p { margin: 3px 0 8px; font-size: 11.5px; color: #475569; }
+      body:not(.printing-receipt) .print-header { display: block !important; border-top: 5px solid var(--accent); padding: 12px 0 8px; text-align: center; }
+      body:not(.printing-receipt) .print-header h1 { margin: 0; font-size: 18px; font-weight: 800; }
+      body:not(.printing-receipt) .print-header p { margin: 3px 0 8px; font-size: 11px; color: #475569; }
       body:not(.printing-receipt) .glass-card { background: #ffffff !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
       body:not(.printing-receipt) .donor-list-wrap,
       body:not(.printing-receipt) .donor-table-wrap { max-height: none !important; overflow: visible !important; border: none !important; box-shadow: none !important; }
@@ -654,11 +734,28 @@
   </style>
 </head>
 <body>
+  <!-- Theme Switcher (Biru / Abu-Abu / Merah) -->
+  <div class="theme-bar">
+    <div class="seg-control" id="themeControl" role="radiogroup" aria-label="Pilih tema warna">
+      <span class="seg-thumb" id="themeThumb"></span>
+      <button type="button" class="seg-btn active" data-set-theme="blue" aria-pressed="true">
+        <span class="swatch swatch-blue"></span>Biru
+      </button>
+      <button type="button" class="seg-btn" data-set-theme="gray" aria-pressed="false">
+        <span class="swatch swatch-gray"></span>Abu-Abu
+      </button>
+      <button type="button" class="seg-btn" data-set-theme="red" aria-pressed="false">
+        <span class="swatch swatch-red"></span>Merah
+      </button>
+    </div>
+  </div>
+
   <!-- Login Screen -->
   <div id="loginScreen" class="login-wrap">
     <form id="loginForm" class="login-card">
       <h1>Panel Admin Infaq</h1>
-      <p>Masjid Al-Hidayah Kav. Suka Damai</p>
+      <p class="login-sub">Program Pengadaan Karpet &amp; AC Masjid</p>
+      <p class="login-wm">Web ini dikelola oleh Pemuda Pemudi RT 003</p>
       <input type="password" inputmode="numeric" id="pinInput" class="pin-input" maxlength="6" placeholder="••••" required />
       <button type="submit" class="btn-primary" style="width:100%;">Masuk Panel Admin</button>
       <div id="loginErr" class="login-err"></div>
@@ -669,16 +766,18 @@
   <div id="adminApp" class="app-shell hidden">
     <div class="print-header">
       <h1>Rekap Donatur &amp; Pemegang Sertifikat</h1>
-      <p>Masjid Al-Hidayah Kav. Suka Damai • RT 03 / RW 06, Tanjung Piayu, Batam</p>
+      <p>Masjid Al-Hidayah • Program Pengadaan Karpet &amp; AC Masjid<br />Kavling Suka Damai, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam, Kepulauan Riau 29437</p>
       <span class="count-pill" id="printCountPill">0 ditampilkan</span>
       <span style="font-size:11px;color:#64748b;margin-left:8px;" id="printMetaDate"></span>
     </div>
 
     <header class="topbar">
-      <div>
-        <h1>Manajemen &amp; Pencatatan Infaq</h1>
-        <small>Masjid Al-Hidayah Kav. Suka Damai</small>
-      </div>
+      <h1>
+        <span class="t-main">Manajemen &amp; Pencatatan Infaq</span>
+        <span class="t-prog">Program Pengadaan Karpet &amp; AC Masjid</span>
+      </h1>
+      <div class="hero-watermark">Web ini dikelola oleh Pemuda Pemudi RT 003</div>
+      <p class="topbar-addr">Kavling Suka Damai, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam, Kepulauan Riau 29437</p>
       <div class="topbar-actions">
         <a class="btn-ghost-light" href="https://masjid-al-hidayah-kav-suka-damai.github.io/" target="_blank" rel="noopener">Lihat Web Warga</a>
         <button type="button" class="btn-ghost-light" id="btnLogout">Keluar</button>
@@ -688,7 +787,7 @@
     <section class="stats-grid">
       <div class="stat-box">
         <div class="stat-label">Total Terkumpul</div>
-        <div class="stat-value emerald" id="statTotalDana">Rp 0</div>
+        <div class="stat-value accent" id="statTotalDana">Rp 0</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Jumlah Donatur</div>
@@ -729,7 +828,7 @@
 
           <div class="field full">
             <label for="fAlamat">Alamat / Blok</label>
-            <input type="text" id="fAlamat" class="ctrl" placeholder="Contoh: Kav. Suka Damai RT 03 RW 06 / alamat instansi" />
+            <input type="text" id="fAlamat" class="ctrl" placeholder="Contoh: Kavling Suka Damai / alamat instansi" />
           </div>
 
           <div class="field">
@@ -804,18 +903,31 @@
           <option value="Di Petugas">Di Petugas</option>
           <option value="Batal">Batal</option>
         </select>
-        <button type="button" class="btn-primary" id="btnRefresh" style="padding:10px 15px;font-size:13px;">↻ Perbarui</button>
+        <button type="button" class="btn-primary" id="btnRefresh" style="padding:10px 15px;font-size:13px;">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          Perbarui
+        </button>
       </div>
 
       <div class="donor-toolbar">
-        <div class="view-toggle">
-          <button type="button" class="btn-pill active" id="btnViewCard">Kartu Ringkas</button>
-          <button type="button" class="btn-pill" id="btnViewTable">Tabel</button>
+        <div class="seg-control" id="viewControl" role="tablist" aria-label="Mode tampilan data">
+          <span class="seg-thumb" id="viewThumb"></span>
+          <button type="button" class="seg-btn active" id="btnViewCard" role="tab" aria-selected="true">Kartu Ringkas</button>
+          <button type="button" class="seg-btn" id="btnViewTable" role="tab" aria-selected="false">Tabel</button>
         </div>
         <div class="download-actions">
-          <button type="button" class="btn-pill btn-download" id="btnDownloadCSV">⬇ Download Excel (CSV)</button>
-          <button type="button" class="btn-pill btn-download" id="btnDownloadPDF">⬇ Simpan PDF</button>
-          <button type="button" class="btn-pill btn-download receipt" id="btnOpenReceiptToolbar">🧾 Kuitansi</button>
+          <button type="button" class="btn-pill" id="btnDownloadCSV">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Excel (CSV)
+          </button>
+          <button type="button" class="btn-pill" id="btnDownloadPDF">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            Simpan PDF
+          </button>
+          <button type="button" class="btn-pill receipt" id="btnOpenReceiptToolbar">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            Kuitansi
+          </button>
         </div>
       </div>
 
@@ -823,25 +935,31 @@
         <div class="empty-state">Memuat data donatur...</div>
       </div>
     </section>
+
+    <p class="footer-note">Dikelola oleh Pemuda Pemudi RT 003</p>
   </div>
 
   <!-- Receipt Modal -->
   <div id="receiptModal" class="modal-backdrop hidden">
     <div class="modal-shell">
+      <div class="sheet-grabber"></div>
       <div class="modal-head">
-        <span>🧾 Kuitansi / Bukti Terima Infaq</span>
+        <span class="modal-head-title">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          Kuitansi / Bukti Terima Infaq
+        </span>
         <button type="button" class="modal-close" id="btnCloseModalTop" aria-label="Tutup">&times;</button>
       </div>
 
       <div id="receiptPickerWrap" class="receipt-picker-wrap hidden">
         <label for="receiptSelect">Pilih Donatur untuk Kuitansi</label>
-        <select id="receiptSelect" class="ctrl" style="padding:8px 12px;font-size:12.5px;"></select>
+        <select id="receiptSelect" class="ctrl" style="padding:9px 12px;font-size:12.5px;"></select>
       </div>
 
       <div class="modal-scroll">
         <div id="receiptPaper" class="receipt-paper">
           <div class="receipt-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="rcHeartSvg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a2e5c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
               <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/>
               <path d="m18 15-2-2"/>
@@ -849,7 +967,10 @@
             </svg>
           </div>
           <h3 class="receipt-title">BUKTI TERIMA INFAQ</h3>
-          <p class="receipt-sub">Tanda Terima Resmi Pencatatan Kertas Infaq<br />Masjid Al-Hidayah Kav. Suka Damai</p>
+          <p class="receipt-sub">
+            Tanda Terima Resmi Pencatatan Kertas Infaq<br />
+            Masjid Al-Hidayah • Kavling Suka Damai, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam, Kepulauan Riau 29437
+          </p>
 
           <div class="receipt-row"><span>No. Kertas</span><strong id="rcNo">-</strong></div>
           <div class="receipt-row"><span>Tanggal</span><strong id="rcTanggal">-</strong></div>
@@ -876,8 +997,14 @@
 
       <div class="modal-footer">
         <button type="button" class="btn-receipt-close" id="btnCloseModal">Tutup</button>
-        <button type="button" class="btn-receipt-pdf" id="btnUnduhKuitansi">⬇ Unduh PDF</button>
-        <button type="button" class="btn-receipt-print" id="btnCetakKuitansi">Cetak Kuitansi</button>
+        <button type="button" class="btn-receipt-pdf" id="btnUnduhKuitansi">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Unduh PDF
+        </button>
+        <button type="button" class="btn-receipt-print" id="btnCetakKuitansi">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak Kuitansi
+        </button>
       </div>
     </div>
   </div>
@@ -891,12 +1018,48 @@
     const HARGA_SERTIFIKAT = 100000;
     const TOTAL_SERTIFIKAT = 2000;
 
+    const THEME_META = {
+      blue: { meta: "#eef4ff", svg: "#0a2e5c" },
+      gray: { meta: "#f2f2f7", svg: "#1c1c1e" },
+      red: { meta: "#fff2f2", svg: "#641010" }
+    };
+
     let allData = [];
     let filteredData = [];
     let viewMode = "card";
     let editingRow = null;
     let activeReceipt = null;
     let toastTimer = null;
+
+    function moveThumb(controlId, thumbId) {
+      const control = document.getElementById(controlId);
+      const thumb = document.getElementById(thumbId);
+      if (!control || !thumb) return;
+      const active = control.querySelector(".seg-btn.active");
+      if (!active || active.offsetWidth === 0) return;
+      thumb.style.width = active.offsetWidth + "px";
+      thumb.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+    }
+
+    function applyTheme(theme) {
+      const t = THEME_META[theme] ? theme : "blue";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("metaThemeColor").setAttribute("content", THEME_META[t].meta);
+      const svg = document.getElementById("rcHeartSvg");
+      if (svg) svg.setAttribute("stroke", THEME_META[t].svg);
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        const isActive = btn.dataset.setTheme === t;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      try { localStorage.setItem("masjid_theme", t); } catch (_) {}
+      moveThumb("themeControl", "themeThumb");
+    }
+
+    function positionAllThumbs() {
+      moveThumb("themeControl", "themeThumb");
+      moveThumb("viewControl", "viewThumb");
+    }
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, (c) => ({
@@ -1110,9 +1273,9 @@
             <td>${escapeHtml(r.petugas)}</td>
             <td style="min-width:190px;">${escapeHtml(r.alamat || "-")}</td>
             <td class="col-actions" style="white-space:nowrap;">
-              <button type="button" class="btn-small teal" data-action="receipt" data-idx="${i}">Kuitansi</button>
-              <button type="button" class="btn-small blue" data-action="edit" data-idx="${i}">Edit</button>
-              <button type="button" class="btn-small red" data-action="delete" data-idx="${i}">Hapus</button>
+              <button type="button" class="btn-small receipt" data-action="receipt" data-idx="${i}">Kuitansi</button>
+              <button type="button" class="btn-small edit" data-action="edit" data-idx="${i}">Edit</button>
+              <button type="button" class="btn-small del" data-action="delete" data-idx="${i}">Hapus</button>
             </td>
           </tr>
         `).join("");
@@ -1156,9 +1319,9 @@
               <span>Petugas: ${escapeHtml(r.petugas)}</span>
             </div>
             <div class="card-actions">
-              <button type="button" class="btn-small teal" data-action="receipt" data-idx="${i}">🧾 Kuitansi</button>
-              <button type="button" class="btn-small blue" data-action="edit" data-idx="${i}">✎ Edit</button>
-              <button type="button" class="btn-small red" data-action="delete" data-idx="${i}">Hapus</button>
+              <button type="button" class="btn-small receipt" data-action="receipt" data-idx="${i}">Kuitansi</button>
+              <button type="button" class="btn-small edit" data-action="edit" data-idx="${i}">Edit</button>
+              <button type="button" class="btn-small del" data-action="delete" data-idx="${i}">Hapus</button>
             </div>
           </article>`;
       }).join("") + `</div>`;
@@ -1222,6 +1385,7 @@
         return;
       }
       const btn = document.getElementById("btnUnduhKuitansi");
+      const original = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
       html2pdf().set({
@@ -1238,7 +1402,7 @@
         })
         .finally(() => {
           btn.disabled = false;
-          btn.textContent = "⬇ Unduh PDF";
+          btn.innerHTML = original;
         });
     }
 
@@ -1286,6 +1450,7 @@
 
     async function loadData(keepForm) {
       const btn = document.getElementById("btnRefresh");
+      const original = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = "Memuat...";
       try {
@@ -1301,7 +1466,7 @@
         document.getElementById("donorContainer").innerHTML = `<div class="empty-state">Gagal memuat data dari Google Sheets.</div>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "↻ Perbarui";
+        btn.innerHTML = original;
       }
     }
 
@@ -1339,8 +1504,13 @@
     function unlockApp() {
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("adminApp").classList.remove("hidden");
+      requestAnimationFrame(positionAllThumbs);
       loadData(false);
     }
+
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+    });
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1433,13 +1603,19 @@
     document.getElementById("btnViewCard").addEventListener("click", () => {
       viewMode = "card";
       document.getElementById("btnViewCard").classList.add("active");
+      document.getElementById("btnViewCard").setAttribute("aria-selected", "true");
       document.getElementById("btnViewTable").classList.remove("active");
+      document.getElementById("btnViewTable").setAttribute("aria-selected", "false");
+      moveThumb("viewControl", "viewThumb");
       renderDonatur();
     });
     document.getElementById("btnViewTable").addEventListener("click", () => {
       viewMode = "table";
       document.getElementById("btnViewTable").classList.add("active");
+      document.getElementById("btnViewTable").setAttribute("aria-selected", "true");
       document.getElementById("btnViewCard").classList.remove("active");
+      document.getElementById("btnViewCard").setAttribute("aria-selected", "false");
+      moveThumb("viewControl", "viewThumb");
       renderDonatur();
     });
 
@@ -1464,6 +1640,15 @@
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !document.getElementById("receiptModal").classList.contains("hidden")) closeReceipt();
     });
+    window.addEventListener("resize", positionAllThumbs);
+
+    let savedTheme = "blue";
+    try { savedTheme = localStorage.getItem("masjid_theme") || "blue"; } catch (_) {}
+    applyTheme(savedTheme);
+    positionAllThumbs();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionAllThumbs);
+    }
 
     if (sessionStorage.getItem("admin_pin") === ADMIN_PIN) unlockApp();
   </script>
