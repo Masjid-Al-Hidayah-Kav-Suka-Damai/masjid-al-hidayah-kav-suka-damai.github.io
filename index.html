@@ -1,36 +1,145 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="blue">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laporan Infaq Masjid Al-Hidayah Kav. Suka Damai</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#eef4ff" />
+  <title>Masjid Al-Hidayah — Program Pengadaan Karpet &amp; AC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <style>
+    /* =========================================
+       3 Tema Warna (Biru, Abu-Abu, Merah)
+       ========================================= */
+    :root,
+    html[data-theme="blue"] {
+      --bg-base: #eef4ff;
+      --bg-mesh:
+        radial-gradient(64% 48% at 10% 6%, rgba(147, 197, 253, 0.56) 0%, rgba(147, 197, 253, 0) 68%),
+        radial-gradient(60% 46% at 90% 12%, rgba(191, 219, 254, 0.62) 0%, rgba(191, 219, 254, 0) 70%),
+        radial-gradient(70% 56% at 50% 60%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(56% 48% at 84% 92%, rgba(199, 210, 254, 0.52) 0%, rgba(199, 210, 254, 0) 70%),
+        linear-gradient(168deg, #e7f0ff 0%, #f4f8ff 50%, #e4ecfc 100%);
+      --accent: #007aff;
+      --accent-mid: #0062cc;
+      --accent-dark: #004999;
+      --accent-deep: #0a2e5c;
+      --accent-soft: rgba(0, 122, 255, 0.10);
+      --accent-soft-solid: #edf5ff;
+      --accent-border: rgba(0, 122, 255, 0.24);
+      --accent-ring: rgba(0, 122, 255, 0.18);
+      --hero-grad: linear-gradient(150deg, rgba(10, 46, 92, 0.94) 0%, rgba(0, 98, 204, 0.90) 54%, rgba(0, 122, 255, 0.88) 100%);
+      --hero-shadow: 0 24px 52px -18px rgba(0, 98, 204, 0.36);
+      --progress-fill: linear-gradient(90deg, #93c5fd 0%, #ffffff 100%);
+      --btn-grad: linear-gradient(180deg, #1a88ff 0%, #006ee6 100%);
+      --btn-shadow: rgba(0, 110, 230, 0.34);
+      --seg-active: linear-gradient(180deg, #007aff 0%, #0062cc 100%);
+      --badge-metode-bg: rgba(224, 231, 255, 0.92);
+      --badge-metode-text: #3730a3;
+      --btn-receipt-bg: linear-gradient(180deg, rgba(239, 246, 255, 0.95) 0%, rgba(219, 234, 254, 0.85) 100%);
+      --btn-receipt-text: #1d4ed8;
+      --btn-receipt-border: rgba(59, 130, 246, 0.28);
+      --cancel-bg: rgba(254, 226, 226, 0.94);
+      --cancel-text: #b91c1c;
+      --shadow-tint: rgba(10, 46, 92, 0.11);
+      --modal-backdrop: rgba(15, 23, 42, 0.32);
+      --toast-bg: rgba(15, 23, 42, 0.90);
+      --scroll-thumb: rgba(0, 122, 255, 0.26);
+    }
+
+    html[data-theme="gray"] {
+      --bg-base: #f2f2f7;
+      --bg-mesh:
+        radial-gradient(64% 48% at 12% 8%, rgba(209, 213, 219, 0.54) 0%, rgba(209, 213, 219, 0) 68%),
+        radial-gradient(60% 46% at 88% 14%, rgba(229, 229, 234, 0.72) 0%, rgba(229, 229, 234, 0) 70%),
+        radial-gradient(70% 56% at 50% 60%, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(56% 48% at 82% 92%, rgba(203, 213, 225, 0.48) 0%, rgba(203, 213, 225, 0) 70%),
+        linear-gradient(168deg, #ededf2 0%, #f6f6f9 50%, #e7e7ee 100%);
+      --accent: #48484a;
+      --accent-mid: #3a3a3c;
+      --accent-dark: #1c1c1e;
+      --accent-deep: #1c1c1e;
+      --accent-soft: rgba(72, 72, 74, 0.10);
+      --accent-soft-solid: #f2f2f7;
+      --accent-border: rgba(72, 72, 74, 0.22);
+      --accent-ring: rgba(72, 72, 74, 0.16);
+      --hero-grad: linear-gradient(150deg, rgba(28, 28, 30, 0.95) 0%, rgba(58, 58, 60, 0.91) 56%, rgba(99, 99, 102, 0.89) 100%);
+      --hero-shadow: 0 24px 52px -18px rgba(28, 28, 30, 0.34);
+      --progress-fill: linear-gradient(90deg, #d1d5db 0%, #ffffff 100%);
+      --btn-grad: linear-gradient(180deg, #525255 0%, #2c2c2e 100%);
+      --btn-shadow: rgba(28, 28, 30, 0.28);
+      --seg-active: linear-gradient(180deg, #48484a 0%, #2c2c2e 100%);
+      --badge-metode-bg: rgba(229, 229, 234, 0.95);
+      --badge-metode-text: #3a3a3c;
+      --btn-receipt-bg: linear-gradient(180deg, rgba(244, 244, 246, 0.96) 0%, rgba(229, 229, 234, 0.88) 100%);
+      --btn-receipt-text: #1c1c1e;
+      --btn-receipt-border: rgba(72, 72, 74, 0.24);
+      --cancel-bg: rgba(254, 226, 226, 0.92);
+      --cancel-text: #991b1b;
+      --shadow-tint: rgba(28, 28, 30, 0.09);
+      --modal-backdrop: rgba(28, 28, 30, 0.36);
+      --toast-bg: rgba(28, 28, 30, 0.92);
+      --scroll-thumb: rgba(72, 72, 74, 0.28);
+    }
+
+    html[data-theme="red"] {
+      --bg-base: #fff2f2;
+      --bg-mesh:
+        radial-gradient(64% 48% at 10% 8%, rgba(254, 202, 202, 0.56) 0%, rgba(254, 202, 202, 0) 68%),
+        radial-gradient(60% 46% at 90% 14%, rgba(254, 226, 226, 0.68) 0%, rgba(254, 226, 226, 0) 70%),
+        radial-gradient(70% 56% at 50% 60%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 76%),
+        radial-gradient(56% 48% at 84% 92%, rgba(252, 165, 165, 0.36) 0%, rgba(252, 165, 165, 0) 70%),
+        linear-gradient(168deg, #ffeded 0%, #fff7f7 50%, #fce8e8 100%);
+      --accent: #dc2626;
+      --accent-mid: #b91c1c;
+      --accent-dark: #991b1b;
+      --accent-deep: #641010;
+      --accent-soft: rgba(220, 38, 38, 0.09);
+      --accent-soft-solid: #fef2f2;
+      --accent-border: rgba(220, 38, 38, 0.22);
+      --accent-ring: rgba(220, 38, 38, 0.16);
+      --hero-grad: linear-gradient(150deg, rgba(100, 16, 16, 0.94) 0%, rgba(185, 28, 28, 0.90) 56%, rgba(220, 38, 38, 0.88) 100%);
+      --hero-shadow: 0 24px 52px -18px rgba(185, 28, 28, 0.36);
+      --progress-fill: linear-gradient(90deg, #fca5a5 0%, #ffffff 100%);
+      --btn-grad: linear-gradient(180deg, #ef4444 0%, #c81e1e 100%);
+      --btn-shadow: rgba(200, 30, 30, 0.32);
+      --seg-active: linear-gradient(180deg, #dc2626 0%, #a91b1b 100%);
+      --badge-metode-bg: rgba(241, 245, 249, 0.95);
+      --badge-metode-text: #334155;
+      --btn-receipt-bg: linear-gradient(180deg, rgba(254, 242, 242, 0.96) 0%, rgba(254, 226, 226, 0.86) 100%);
+      --btn-receipt-text: #991b1b;
+      --btn-receipt-border: rgba(220, 38, 38, 0.24);
+      --cancel-bg: rgba(226, 232, 240, 0.95);
+      --cancel-text: #475569;
+      --shadow-tint: rgba(127, 29, 29, 0.11);
+      --modal-backdrop: rgba(38, 12, 12, 0.34);
+      --toast-bg: rgba(69, 10, 10, 0.92);
+      --scroll-thumb: rgba(220, 38, 38, 0.26);
+    }
+
     :root {
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
-      --emerald: #059669;
-      --emerald-dark: #047857;
-      --forest: #064e3b;
-      --teal: #0f766e;
       --text: #0f172a;
       --muted: #64748b;
-      --line: rgba(148, 163, 184, 0.24);
-      --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+      --line: rgba(148, 163, 184, 0.20);
+      --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
       --shadow-glass:
         inset 0 1px 0 rgba(255, 255, 255, 0.96),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.38),
-        0 14px 36px -12px rgba(6, 78, 59, 0.12),
-        0 3px 10px -2px rgba(15, 23, 42, 0.04);
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+        0 18px 42px -18px var(--shadow-tint),
+        0 2px 8px -2px rgba(15, 23, 42, 0.04);
       --shadow-soft:
         inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        0 6px 18px -6px rgba(6, 78, 59, 0.08);
+        0 6px 18px -8px var(--shadow-tint);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html {
       width: 100%;
@@ -48,39 +157,42 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       color: var(--text);
-      background-color: #eaf8f1;
-      line-height: 1.5;
+      background-color: var(--bg-base);
+      line-height: 1.48;
+      letter-spacing: -0.011em;
       overflow-x: hidden;
+      transition: background-color 0.35s var(--ease-ios);
     }
 
-    /* Ambient layered backdrop — static so scrolling stays silky smooth */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background:
-        radial-gradient(62% 48% at 12% 8%, rgba(167, 243, 208, 0.72) 0%, rgba(167, 243, 208, 0) 68%),
-        radial-gradient(58% 46% at 88% 14%, rgba(153, 246, 228, 0.62) 0%, rgba(153, 246, 228, 0) 70%),
-        radial-gradient(65% 55% at 50% 62%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 74%),
-        radial-gradient(55% 48% at 82% 90%, rgba(167, 243, 208, 0.58) 0%, rgba(167, 243, 208, 0) 70%),
-        linear-gradient(165deg, #dff6eb 0%, #effbf5 48%, #d8f2e7 100%);
+      background: var(--bg-mesh);
+      transition: opacity 0.35s ease;
     }
 
     h1, h2, h3, .display-font {
       font-family: var(--font-display);
-      letter-spacing: -0.025em;
+      letter-spacing: -0.028em;
     }
 
     .hidden { display: none !important; }
 
-    /* Centered main timeline container */
+    .svg-ico {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Centered iOS Timeline Shell */
     .app-shell {
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      padding: 18px 14px 44px;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(44px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -93,25 +205,95 @@
       width: 100%;
     }
 
+    /* Floating iOS Theme Segmented Control */
+    .theme-bar {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .seg-control {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-soft);
+      gap: 2px;
+    }
+
+    .seg-thumb {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--seg-active);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px -4px var(--btn-shadow);
+      transition: transform 0.36s var(--ease-ios), width 0.36s var(--ease-ios), background 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 0.28s var(--ease-ios);
+    }
+
+    .seg-btn.active {
+      color: #ffffff;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+      flex-shrink: 0;
+    }
+
+    .swatch-blue { background: #007aff; }
+    .swatch-gray { background: #525255; }
+    .swatch-red { background: #dc2626; }
+
     .print-header {
       display: none;
       text-align: center;
     }
 
-    /* Smooth Liquid Glass Card */
+    /* Smooth iOS Liquid Glass Card */
     .glass-card {
       position: relative;
       background: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(255, 255, 255, 0.58) 52%,
-        rgba(240, 253, 248, 0.68) 100%
+        160deg,
+        rgba(255, 255, 255, 0.80) 0%,
+        rgba(255, 255, 255, 0.62) 55%,
+        rgba(255, 255, 255, 0.74) 100%
       );
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      border-radius: 28px;
-      padding: 20px 18px;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      border-radius: 30px;
+      padding: 22px 18px;
       box-shadow: var(--shadow-glass);
       overflow: hidden;
     }
@@ -120,53 +302,49 @@
       content: "";
       position: absolute;
       top: 0;
-      left: 18px;
-      right: 18px;
+      left: 24px;
+      right: 24px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.98), transparent);
       pointer-events: none;
     }
 
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .glass-card { background: rgba(255, 255, 255, 0.94); }
+      .glass-card { background: rgba(255, 255, 255, 0.95); }
     }
 
-    /* Hero Card (Centered Liquid Emerald Glass) */
+    /* Hero Card */
     .hero-card {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      background: linear-gradient(
-        145deg,
-        rgba(6, 95, 70, 0.92) 0%,
-        rgba(5, 150, 105, 0.86) 54%,
-        rgba(13, 148, 136, 0.88) 100%
-      );
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      background: var(--hero-grad);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       color: #ffffff;
-      border-radius: 30px;
-      padding: 24px 18px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 32px;
+      padding: 26px 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.30);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        inset 0 -1px 0 rgba(6, 78, 59, 0.25),
-        0 20px 44px -14px rgba(6, 95, 70, 0.34);
+        inset 0 1px 1px rgba(255, 255, 255, 0.40),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+        var(--hero-shadow);
       overflow: hidden;
+      transition: background 0.35s var(--ease-ios), box-shadow 0.35s var(--ease-ios);
     }
 
     .hero-card::before {
       content: "";
       position: absolute;
-      width: 260px;
+      width: 280px;
       height: 150px;
-      top: -65px;
+      top: -68px;
       left: 50%;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 72%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 72%);
       pointer-events: none;
     }
 
@@ -179,34 +357,66 @@
       letter-spacing: 0.02em;
       padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      margin-bottom: 12px;
     }
 
-    .hero-card h1 {
+    .hero-title {
       margin: 0;
-      font-size: 22.5px;
-      font-weight: 800;
-      line-height: 1.24;
-      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      max-width: 540px;
     }
 
-    .hero-sub {
-      margin: 6px 0 18px;
-      font-size: 12.5px;
-      opacity: 0.93;
-      max-width: 460px;
+    .hero-title-main {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title-program {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.022em;
+      opacity: 0.97;
+    }
+
+    .hero-watermark {
+      margin: 9px 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .hero-address {
+      margin: 4px 0 18px;
+      font-size: 12px;
+      line-height: 1.48;
+      opacity: 0.88;
+      max-width: 470px;
     }
 
     .progress-wrap {
       width: 100%;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 20px;
       padding: 13px 15px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .progress-top {
@@ -227,7 +437,7 @@
 
     .progress-pct {
       font-family: var(--font-display);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
@@ -235,17 +445,17 @@
     .progress-bar-bg {
       height: 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
       overflow: hidden;
-      box-shadow: inset 0 1px 2px rgba(6, 78, 59, 0.2);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
     }
 
     .progress-bar-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #a7f3d0 0%, #fef08a 100%);
-      transition: width 0.75s var(--ease-glass);
+      background: var(--progress-fill);
+      transition: width 0.8s var(--ease-ios);
     }
 
     .progress-foot {
@@ -259,7 +469,7 @@
       flex-wrap: wrap;
     }
 
-    /* Stats Grid (Centered inside Hero) */
+    /* Stats Grid */
     .stats-grid {
       width: 100%;
       display: grid;
@@ -269,40 +479,40 @@
     }
 
     .stat-box {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 253, 248, 0.88) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 18px;
-      padding: 12px 13px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      padding: 13px 13px;
       color: var(--text);
       text-align: center;
-      box-shadow: 0 8px 20px -10px rgba(6, 78, 59, 0.22);
+      box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.28);
     }
 
     .stat-box.full {
       grid-column: 1 / -1;
-      background: linear-gradient(145deg, rgba(236, 253, 245, 0.96) 0%, rgba(240, 253, 250, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, var(--accent-soft-solid) 100%);
     }
 
     .stat-label {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.055em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .stat-value {
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 19.5px;
       font-weight: 800;
       color: var(--text);
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
 
-    .stat-value.emerald { color: var(--emerald-dark); }
+    .stat-value.accent { color: var(--accent-dark); }
 
-    /* Centered Section Headers */
+    /* Centered Headers */
     .section-head,
     .contact-head {
       display: flex;
@@ -329,37 +539,37 @@
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(236, 253, 245, 0.85);
-      border: 1px solid rgba(110, 231, 183, 0.65);
-      color: var(--emerald-dark);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-dark);
       font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    /* Controls */
+    /* iOS Search & Select */
     .search-input,
     .filter-select {
       width: 100%;
       font-family: var(--font-ui);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
       padding: 11px 15px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.84);
       color: var(--text);
       outline: none;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -6px rgba(6, 78, 59, 0.08);
-      transition: border-color 0.22s var(--ease-glass), box-shadow 0.22s var(--ease-glass), background-color 0.22s ease;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px -8px var(--shadow-tint);
+      transition: border-color 0.25s var(--ease-ios), box-shadow 0.25s var(--ease-ios), background-color 0.25s ease;
     }
 
     .search-input { margin-bottom: 10px; }
 
     .search-input:focus,
     .filter-select:focus {
-      background: rgba(255, 255, 255, 0.96);
-      border-color: rgba(16, 185, 129, 0.6);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+      background: rgba(255, 255, 255, 0.98);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 4px var(--accent-ring);
     }
 
     .filter-row {
@@ -367,7 +577,7 @@
       grid-template-columns: 1fr auto;
       gap: 9px;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .btn-refresh {
@@ -376,39 +586,27 @@
       font-weight: 700;
       padding: 11px 17px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: var(--btn-grad);
       color: #ffffff;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 18px -6px rgba(5, 150, 105, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 20px -8px var(--btn-shadow);
       white-space: nowrap;
-      transition: transform 0.22s var(--ease-glass), box-shadow 0.22s var(--ease-glass);
+      transition: transform 0.25s var(--ease-ios), box-shadow 0.25s var(--ease-ios);
     }
 
-    .btn-refresh:hover { transform: translateY(-1px); }
-    .btn-refresh:active { transform: scale(0.97); }
+    .btn-refresh:active { transform: scale(0.96); }
 
-    /* Centered Toolbar: View Toggle + 3 Download Buttons */
+    /* Centered Toolbar: Sliding Toggle + 3 Action Pills */
     .donor-toolbar {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       margin: 2px 0 14px;
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 3px;
-      box-shadow: var(--shadow-soft);
     }
 
     .download-actions {
@@ -424,48 +622,32 @@
       font-family: var(--font-ui);
       font-size: 12px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 8.5px 14px;
       border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #334155;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft-solid);
+      color: var(--accent-dark);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       white-space: nowrap;
-      transition: transform 0.22s var(--ease-glass), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 16px -10px var(--shadow-tint);
+      transition: transform 0.22s var(--ease-ios), background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .btn-pill:active { transform: scale(0.97); }
-
-    .view-toggle .btn-pill.active {
-      background: linear-gradient(145deg, #0f766e 0%, #065f46 100%);
-      color: #ffffff;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 14px -5px rgba(15, 118, 110, 0.42);
-    }
-
-    .btn-download {
-      background: linear-gradient(155deg, rgba(236, 253, 245, 0.92) 0%, rgba(209, 250, 229, 0.72) 100%);
-      border-color: rgba(110, 231, 183, 0.72);
-      color: var(--emerald-dark);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 14px -8px rgba(5, 150, 105, 0.28);
-    }
-
-    .btn-download:hover {
-      background: linear-gradient(155deg, rgba(220, 252, 231, 0.98) 0%, rgba(167, 243, 208, 0.85) 100%);
+    .btn-pill:hover {
       transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.98);
     }
 
-    .btn-download.receipt {
-      background: linear-gradient(155deg, rgba(240, 253, 250, 0.95) 0%, rgba(204, 251, 241, 0.78) 100%);
-      border-color: rgba(45, 212, 191, 0.65);
-      color: #0f766e;
-    }
+    .btn-pill:active { transform: scale(0.96); }
 
-    .btn-download.receipt:hover {
-      background: linear-gradient(155deg, rgba(204, 251, 241, 0.96) 0%, rgba(153, 246, 228, 0.88) 100%);
+    .btn-pill.receipt {
+      background: var(--btn-receipt-bg);
+      border-color: var(--btn-receipt-border);
+      color: var(--btn-receipt-text);
     }
 
     /* Smooth Scroll List */
@@ -474,33 +656,33 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      padding: 2px 3px 4px;
+      padding: 2px 3px 6px;
       display: flex;
       flex-direction: column;
       gap: 11px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(5, 150, 105, 0.28) transparent;
+      scrollbar-color: var(--scroll-thumb) transparent;
     }
 
     .donor-list-wrap::-webkit-scrollbar { width: 5px; }
     .donor-list-wrap::-webkit-scrollbar-thumb {
-      background: rgba(5, 150, 105, 0.28);
+      background: var(--scroll-thumb);
       border-radius: 999px;
     }
 
-    /* Frosted Sub-glass Donor Card */
+    /* Donor Card */
     .donor-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 253, 251, 0.76) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      border-radius: 20px;
-      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      padding: 14px 15px;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.25s var(--ease-glass), box-shadow 0.25s var(--ease-glass);
+      transition: transform 0.28s var(--ease-ios), box-shadow 0.28s var(--ease-ios);
     }
 
     .donor-card:hover {
       transform: translateY(-1px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 24px -12px rgba(6, 78, 59, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 14px 28px -16px var(--shadow-tint);
     }
 
     .donor-head {
@@ -508,7 +690,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       flex-wrap: wrap;
     }
 
@@ -528,22 +710,37 @@
     }
 
     .badge-no {
-      background: rgba(241, 245, 249, 0.9);
+      background: rgba(241, 245, 249, 0.92);
       color: #334155;
       font-variant-numeric: tabular-nums;
     }
 
-    .badge-status { background: rgba(209, 250, 229, 0.92); color: #047857; }
-    .badge-status.warn { background: rgba(254, 243, 199, 0.95); color: #b45309; }
-    .badge-status.cancel { background: rgba(254, 226, 226, 0.95); color: #b91c1c; }
-    .badge-metode { background: rgba(224, 242, 254, 0.92); color: #0369a1; }
+    .badge-status {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .badge-status.warn {
+      background: rgba(254, 243, 199, 0.94);
+      color: #b45309;
+    }
+
+    .badge-status.cancel {
+      background: var(--cancel-bg);
+      color: var(--cancel-text);
+    }
+
+    .badge-metode {
+      background: var(--badge-metode-bg);
+      color: var(--badge-metode-text);
+    }
 
     .donor-nominal {
       font-family: var(--font-display);
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       letter-spacing: -0.025em;
-      color: var(--emerald);
+      color: var(--accent-dark);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       margin-left: auto;
@@ -551,7 +748,7 @@
 
     .donor-name {
       font-family: var(--font-display);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text);
       margin: 0 0 3px;
@@ -560,7 +757,7 @@
     .donor-address {
       font-size: 12.5px;
       color: #475569;
-      line-height: 1.45;
+      line-height: 1.46;
       margin: 0;
       display: -webkit-box;
       -webkit-line-clamp: 1;
@@ -578,7 +775,7 @@
       font-size: 11px;
       font-style: italic;
       font-weight: 500;
-      color: var(--emerald);
+      color: var(--accent);
       margin-top: 3px;
       display: inline-block;
       cursor: pointer;
@@ -597,9 +794,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px 12px;
-      margin-top: 9px;
+      margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      border-top: 1px dashed rgba(148, 163, 184, 0.30);
       font-size: 11.5px;
       font-weight: 500;
       color: var(--muted);
@@ -616,29 +813,28 @@
       font-family: var(--font-ui);
       font-size: 11px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 4.5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(45, 212, 191, 0.55);
-      background: rgba(240, 253, 250, 0.9);
-      color: #0f766e;
+      border: 1px solid var(--btn-receipt-border);
+      background: var(--btn-receipt-bg);
+      color: var(--btn-receipt-text);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background-color 0.2s ease, transform 0.2s var(--ease-glass);
+      transition: transform 0.2s var(--ease-ios);
     }
 
-    .btn-mini-receipt:hover { background: rgba(204, 251, 241, 0.95); }
-    .btn-mini-receipt:active { transform: scale(0.96); }
+    .btn-mini-receipt:active { transform: scale(0.94); }
 
     /* Table View */
     .donor-table-wrap {
       max-height: 490px;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
       box-shadow: var(--shadow-soft);
     }
 
@@ -660,8 +856,8 @@
     .donor-table th {
       position: sticky;
       top: 0;
-      background: rgba(236, 253, 245, 0.96);
-      color: #065f46;
+      background: var(--accent-soft-solid);
+      color: var(--accent-deep);
       font-weight: 700;
       white-space: nowrap;
       z-index: 1;
@@ -669,37 +865,49 @@
 
     .donor-table td.col-nominal {
       font-weight: 700;
-      color: var(--emerald);
+      color: var(--accent-dark);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    /* Hadith */
+    /* Hadith Card (Arabic + Translation) */
     .hadits-card {
-      background: linear-gradient(145deg, rgba(236, 253, 245, 0.82) 0%, rgba(240, 253, 250, 0.72) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-left: 4px solid #065f46;
-      border-radius: 18px;
-      padding: 15px 16px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, var(--accent-soft-solid) 100%);
+      border: 1px solid var(--accent-border);
+      border-top: 3.5px solid var(--accent);
+      border-radius: 22px;
+      padding: 18px 17px;
       text-align: center;
       box-shadow: var(--shadow-soft);
     }
 
-    .hadits-title {
-      margin: 0 0 6px;
-      font-size: 13.5px;
+    .hadits-arabic {
+      margin: 0 0 12px;
+      font-family: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+      font-size: 20.5px;
       font-weight: 700;
-      font-style: italic;
-      color: #047857;
+      line-height: 2.05;
+      color: var(--accent-deep);
+      direction: rtl;
+      unicode-bidi: isolate;
+      text-align: center;
+    }
+
+    .hadits-divider {
+      width: 48px;
+      height: 1.5px;
+      margin: 0 auto 11px;
+      border-radius: 999px;
+      background: var(--accent-border);
     }
 
     .hadits-text {
       margin: 0;
-      font-size: 12.5px;
+      font-size: 12.8px;
       font-style: italic;
       font-weight: 500;
       color: #1e293b;
-      line-height: 1.58;
+      line-height: 1.62;
     }
 
     /* Contacts */
@@ -711,10 +919,10 @@
 
     .contact-item {
       text-decoration: none;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(240, 253, 248, 0.72) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      border-radius: 16px;
-      padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 12px 12px;
       color: var(--text);
       display: flex;
       flex-direction: column;
@@ -722,16 +930,17 @@
       text-align: center;
       gap: 2px;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.24s var(--ease-glass), border-color 0.22s ease, background-color 0.22s ease;
+      transition: transform 0.24s var(--ease-ios), border-color 0.24s ease;
     }
 
     .contact-item:hover {
-      border-color: rgba(16, 185, 129, 0.5);
+      border-color: var(--accent-border);
       transform: translateY(-1px);
     }
 
-    .contact-name { font-size: 13px; font-weight: 700; color: var(--text); }
-    .contact-role { font-size: 10.5px; font-weight: 600; color: var(--emerald-dark); }
+    .contact-item:active { transform: scale(0.97); }
+    .contact-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .contact-role { font-size: 10.5px; font-weight: 600; color: var(--accent-dark); }
     .contact-phone { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
     .empty-state {
@@ -744,34 +953,35 @@
 
     .footer-note {
       text-align: center;
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: 600;
       color: #475569;
-      padding: 2px 10px 0;
+      padding: 4px 10px 0;
     }
 
-    /* Smooth Frosted Receipt Modal */
+    /* iOS Sheet Receipt Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 78, 59, 0.28);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 100;
-      animation: fadeOverlay 0.22s ease both;
+      animation: fadeOverlay 0.24s var(--ease-ios) both;
     }
 
-    @keyframes fadeOverlay {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes glassPop {
-      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetDesktop {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sheetMobile {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
     }
 
     .modal-shell {
@@ -779,13 +989,23 @@
       max-width: 430px;
       max-height: 92vh;
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 28px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 28px 60px -16px rgba(6, 78, 59, 0.32);
-      animation: glassPop 0.3s var(--ease-glass) both;
+      box-shadow: 0 32px 68px -18px rgba(15, 23, 42, 0.34);
+      animation: sheetDesktop 0.34s var(--ease-ios) both;
+    }
+
+    .sheet-grabber {
+      display: none;
+      width: 38px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 9px auto 2px;
+      flex-shrink: 0;
     }
 
     .modal-head {
@@ -816,15 +1036,12 @@
       line-height: 1;
       cursor: pointer;
       color: #334155;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-ios);
     }
 
-    .modal-close:hover { background: #e2e8f0; }
+    .modal-close:active { transform: scale(0.92); }
 
-    .receipt-picker-wrap {
-      padding: 10px 16px 0;
-    }
-
+    .receipt-picker-wrap { padding: 10px 16px 0; }
     .receipt-picker-wrap label {
       display: block;
       font-size: 11px;
@@ -839,22 +1056,21 @@
       padding: 12px 16px 14px;
     }
 
-    /* Crisp solid white receipt paper for sharp PDF rendering */
     .receipt-paper {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 20px 18px;
       color: #0f172a;
     }
 
     .receipt-icon {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       margin: 0 auto 10px;
-      border-radius: 14px;
-      background: #e6f7ef;
-      border: 1px solid #a7f3d0;
+      border-radius: 15px;
+      background: var(--accent-soft-solid);
+      border: 1px solid var(--accent-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -870,13 +1086,13 @@
     }
 
     .receipt-sub {
-      margin: 3px 0 14px;
+      margin: 4px 0 14px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #64748b;
       padding-bottom: 12px;
       border-bottom: 1.5px dashed #cbd5e1;
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
     .receipt-row {
@@ -895,9 +1111,9 @@
     .receipt-nominal-box {
       margin: 15px 0;
       padding: 15px 12px;
-      border-radius: 15px;
-      background: #eaf7ee;
-      border: 1px solid #86efac;
+      border-radius: 16px;
+      background: var(--accent-soft-solid);
+      border: 1px solid var(--accent-border);
       text-align: center;
     }
 
@@ -905,7 +1121,7 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: #065f46;
+      color: var(--accent-dark);
       text-transform: uppercase;
     }
 
@@ -913,7 +1129,7 @@
       font-family: var(--font-display);
       font-size: 25px;
       font-weight: 800;
-      color: #064e3b;
+      color: var(--accent-deep);
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
     }
@@ -934,12 +1150,7 @@
       line-height: 1.5;
     }
 
-    .sign-box {
-      text-align: center;
-      font-size: 11.5px;
-      color: #475569;
-    }
-
+    .sign-box { text-align: center; font-size: 11.5px; color: #475569; }
     .sign-line {
       margin-top: 34px;
       padding-top: 5px;
@@ -949,7 +1160,7 @@
     }
 
     .modal-footer {
-      padding: 12px 14px;
+      padding: 12px 14px max(12px, env(safe-area-inset-bottom));
       border-top: 1px solid #e2e8f0;
       background: #f8fafc;
       display: grid;
@@ -962,7 +1173,7 @@
     .btn-receipt-print {
       font-family: var(--font-ui);
       font-size: 12.5px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -970,57 +1181,68 @@
       justify-content: center;
       gap: 5px;
       white-space: nowrap;
-      transition: transform 0.2s var(--ease-glass);
+      transition: transform 0.2s var(--ease-ios);
     }
 
     .btn-receipt-close:active,
     .btn-receipt-pdf:active,
-    .btn-receipt-print:active { transform: scale(0.97); }
+    .btn-receipt-print:active { transform: scale(0.96); }
 
     .btn-receipt-close {
       font-weight: 600;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #334155;
-      padding: 10px 15px;
+      padding: 11px 15px;
     }
 
     .btn-receipt-pdf {
       font-weight: 700;
       border: none;
-      background: #059669;
+      background: var(--accent);
       color: #ffffff;
     }
 
     .btn-receipt-print {
       font-weight: 700;
       border: none;
-      background: #064e3b;
+      background: var(--accent-deep);
       color: #ffffff;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: max(22px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(6, 78, 59, 0.94);
-      backdrop-filter: blur(10px);
+      background: var(--toast-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.24);
       z-index: 200;
       max-width: 90vw;
       text-align: center;
     }
 
-    @media (max-width: 440px) {
+    @media (max-width: 520px) {
+      .hero-title-main { font-size: 20px; }
+      .hero-title-program { font-size: 17px; }
+      .hadits-arabic { font-size: 18.5px; line-height: 2; }
       .contact-grid { grid-template-columns: 1fr; }
-      .download-actions .btn-pill { font-size: 11.5px; padding: 8px 11px; }
+      .download-actions .btn-pill { font-size: 11.5px; padding: 8px 12px; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-shell {
+        max-width: 100%;
+        border-radius: 28px 28px 0 0;
+        animation: sheetMobile 0.36s var(--ease-ios) both;
+      }
+      .sheet-grabber { display: block; }
       .modal-footer { grid-template-columns: 1fr 1fr; }
       .btn-receipt-close { grid-column: 1 / -1; order: 3; }
     }
@@ -1044,14 +1266,12 @@
 
       body::before { display: none !important; }
 
-      /* Print ONLY the receipt modal */
       body.printing-receipt .app-shell,
       body.printing-receipt .modal-head,
+      body.printing-receipt .sheet-grabber,
       body.printing-receipt .receipt-picker-wrap,
       body.printing-receipt .modal-footer,
-      body.printing-receipt .toast {
-        display: none !important;
-      }
+      body.printing-receipt .toast { display: none !important; }
 
       body.printing-receipt .modal-backdrop {
         position: static !important;
@@ -1069,14 +1289,10 @@
         border-radius: 0 !important;
       }
 
-      body.printing-receipt .modal-scroll {
-        padding: 0 !important;
-        overflow: visible !important;
-      }
-
+      body.printing-receipt .modal-scroll { padding: 0 !important; overflow: visible !important; }
       body.printing-receipt .receipt-paper { border-color: #cbd5e1 !important; }
 
-      /* Print the donor list report */
+      body:not(.printing-receipt) .theme-bar,
       body:not(.printing-receipt) .hero-card,
       body:not(.printing-receipt) .search-input,
       body:not(.printing-receipt) .filter-row,
@@ -1088,25 +1304,17 @@
       body:not(.printing-receipt) .footer-note,
       body:not(.printing-receipt) .section-head,
       body:not(.printing-receipt) .modal-backdrop,
-      body:not(.printing-receipt) .toast {
-        display: none !important;
-      }
+      body:not(.printing-receipt) .toast { display: none !important; }
 
-      body:not(.printing-receipt) .app-shell {
-        max-width: 100%;
-        padding: 0;
-        gap: 10px;
-      }
-
+      body:not(.printing-receipt) .app-shell { max-width: 100%; padding: 0; gap: 10px; }
       body:not(.printing-receipt) .print-header {
         display: block !important;
-        border-top: 5px solid #059669;
+        border-top: 5px solid var(--accent);
         padding: 12px 0 8px;
         text-align: center;
       }
-
-      body:not(.printing-receipt) .print-header h1 { margin: 0; font-size: 19px; font-weight: 800; color: #0f172a; }
-      body:not(.printing-receipt) .print-header p { margin: 3px 0 8px; font-size: 11.5px; color: #475569; }
+      body:not(.printing-receipt) .print-header h1 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
+      body:not(.printing-receipt) .print-header p { margin: 3px 0 8px; font-size: 11px; color: #475569; }
       body:not(.printing-receipt) .glass-card { background: #ffffff !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
       body:not(.printing-receipt) .donor-list-wrap,
       body:not(.printing-receipt) .donor-table-wrap { max-height: none !important; overflow: visible !important; border: none !important; box-shadow: none !important; }
@@ -1120,19 +1328,39 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- Theme Switcher (Biru / Abu-Abu / Merah) -->
+    <div class="theme-bar">
+      <div class="seg-control" id="themeControl" role="radiogroup" aria-label="Pilih tema warna">
+        <span class="seg-thumb" id="themeThumb"></span>
+        <button type="button" class="seg-btn active" data-set-theme="blue" aria-pressed="true">
+          <span class="swatch swatch-blue"></span>Biru
+        </button>
+        <button type="button" class="seg-btn" data-set-theme="gray" aria-pressed="false">
+          <span class="swatch swatch-gray"></span>Abu-Abu
+        </button>
+        <button type="button" class="seg-btn" data-set-theme="red" aria-pressed="false">
+          <span class="swatch swatch-red"></span>Merah
+        </button>
+      </div>
+    </div>
+
     <!-- Print-only Header -->
     <div class="print-header">
       <h1>Daftar Donatur &amp; Pemegang Sertifikat</h1>
-      <p>Masjid Al-Hidayah Kav. Suka Damai • RT 03 / RW 06, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam</p>
+      <p>Masjid Al-Hidayah • Program Pengadaan Karpet &amp; AC Masjid<br />Kavling Suka Damai, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam, Kepulauan Riau 29437</p>
       <span class="count-pill" id="printCountPill">0 ditampilkan</span>
       <span style="font-size:11px;color:#64748b;margin-left:8px;" id="printMetaDate"></span>
     </div>
 
-    <!-- Hero & Progress (Centered) -->
+    <!-- Hero & Progress -->
     <section class="hero-card">
       <div class="hero-pill">Transparansi Infaq Resmi</div>
-      <h1>Masjid Al-Hidayah Kav. Suka Damai</h1>
-      <p class="hero-sub">Program Pengadaan Karpet &amp; AC Masjid • RT 03 / RW 06, Tanjung Piayu, Batam</p>
+      <h1 class="hero-title">
+        <span class="hero-title-main">Masjid Al-Hidayah Kavling Suka Damai</span>
+        <span class="hero-title-program">Program Pengadaan Karpet &amp; AC Masjid</span>
+      </h1>
+      <div class="hero-watermark">Web ini dikelola oleh Pemuda Pemudi RT 003</div>
+      <p class="hero-address">Kavling Suka Damai, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam, Kepulauan Riau 29437</p>
 
       <div class="progress-wrap">
         <div class="progress-top">
@@ -1151,7 +1379,7 @@
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-label">Total Terkumpul</div>
-          <div class="stat-value emerald" id="statTotalDana">Rp 0</div>
+          <div class="stat-value accent" id="statTotalDana">Rp 0</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Jumlah Donatur</div>
@@ -1185,18 +1413,32 @@
           <option value="Belum Disetorkan">Belum Disetorkan</option>
           <option value="Di Petugas">Di Petugas</option>
         </select>
-        <button type="button" class="btn-refresh" id="btnRefresh">↻ Perbarui</button>
+        <button type="button" class="btn-refresh" id="btnRefresh">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          Perbarui
+        </button>
       </div>
 
       <div class="donor-toolbar">
-        <div class="view-toggle">
-          <button type="button" class="btn-pill active" id="btnViewCard">Kartu Ringkas</button>
-          <button type="button" class="btn-pill" id="btnViewTable">Tabel</button>
+        <div class="seg-control" id="viewControl" role="tablist" aria-label="Mode tampilan data">
+          <span class="seg-thumb" id="viewThumb"></span>
+          <button type="button" class="seg-btn active" id="btnViewCard" role="tab" aria-selected="true">Kartu Ringkas</button>
+          <button type="button" class="seg-btn" id="btnViewTable" role="tab" aria-selected="false">Tabel</button>
         </div>
+
         <div class="download-actions">
-          <button type="button" class="btn-pill btn-download" id="btnDownloadCSV">⬇ Download Excel (CSV)</button>
-          <button type="button" class="btn-pill btn-download" id="btnDownloadPDF">⬇ Simpan PDF</button>
-          <button type="button" class="btn-pill btn-download receipt" id="btnOpenReceiptToolbar">🧾 Kuitansi</button>
+          <button type="button" class="btn-pill" id="btnDownloadCSV">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Excel (CSV)
+          </button>
+          <button type="button" class="btn-pill" id="btnDownloadPDF">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            Simpan PDF
+          </button>
+          <button type="button" class="btn-pill receipt" id="btnOpenReceiptToolbar">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            Kuitansi
+          </button>
         </div>
       </div>
 
@@ -1205,13 +1447,15 @@
       </div>
     </section>
 
-    <!-- Hadits Card -->
+    <!-- Hadits Card (Arabic + Translation) -->
     <section class="glass-card">
       <div class="hadits-card">
-        <p class="hadits-title">“Sedekah Hari Ini, Pahala Mengalir Tiada Henti”</p>
+        <p class="hadits-arabic" dir="rtl" lang="ar">
+          عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ، أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ. رَوَاهُ مُسْلِمٌ (١٦٣١)
+        </p>
+        <div class="hadits-divider"></div>
         <p class="hadits-text">
-          “Jika wafat anak cucu Adam maka putuslah amalnya kecuali tiga perkara: pertama, shadaqah jariyah;
-          kedua, ilmu yang bermanfaat; ketiga, anak shaleh yang mendoakannya.” (HR. Bukhari &amp; Muslim)
+          “Jika wafat anak cucu Adam maka putuslah amalnya kecuali tiga perkara: pertama, shadaqah jariyah; kedua, ilmu yang bermanfaat; ketiga, anak shaleh yang mendoakannya.” (HR. Bukhari &amp; Muslim)
         </p>
       </div>
     </section>
@@ -1225,28 +1469,30 @@
       <div class="contact-grid" id="contactGrid"></div>
     </section>
 
-    <p class="footer-note">
-      Laporan ini diperbarui otomatis dari catatan resmi panitia Masjid Al-Hidayah Kav. Suka Damai.
-    </p>
+    <p class="footer-note">Dikelola oleh Pemuda Pemudi RT 003</p>
   </div>
 
-  <!-- Receipt Modal (Bukti Terima Infaq) -->
+  <!-- Receipt Modal (iOS Bottom Sheet on Mobile) -->
   <div id="receiptModal" class="modal-backdrop hidden">
     <div class="modal-shell">
+      <div class="sheet-grabber"></div>
       <div class="modal-head">
-        <span class="modal-head-title">🧾 Kuitansi / Bukti Terima Infaq</span>
+        <span class="modal-head-title">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          Kuitansi / Bukti Terima Infaq
+        </span>
         <button type="button" class="modal-close" id="btnCloseModalTop" aria-label="Tutup">&times;</button>
       </div>
 
       <div id="receiptPickerWrap" class="receipt-picker-wrap hidden">
         <label for="receiptSelect">Pilih Donatur untuk Kuitansi</label>
-        <select id="receiptSelect" class="filter-select" style="padding:8px 12px;font-size:12.5px;"></select>
+        <select id="receiptSelect" class="filter-select" style="padding:9px 12px;font-size:12.5px;"></select>
       </div>
 
       <div class="modal-scroll">
         <div id="receiptPaper" class="receipt-paper">
           <div class="receipt-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="rcHeartSvg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0a2e5c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
               <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/>
               <path d="m18 15-2-2"/>
@@ -1254,7 +1500,10 @@
             </svg>
           </div>
           <h3 class="receipt-title">BUKTI TERIMA INFAQ</h3>
-          <p class="receipt-sub">Tanda Terima Resmi Pencatatan Kertas Infaq<br />Masjid Al-Hidayah Kav. Suka Damai</p>
+          <p class="receipt-sub">
+            Tanda Terima Resmi Pencatatan Kertas Infaq<br />
+            Masjid Al-Hidayah • Kavling Suka Damai, Kel. Tanjung Piayu, Kec. Sei Beduk, Kota Batam, Kepulauan Riau 29437
+          </p>
 
           <div class="receipt-row"><span>No. Kertas</span><strong id="rcNo">-</strong></div>
           <div class="receipt-row"><span>Tanggal</span><strong id="rcTanggal">-</strong></div>
@@ -1281,8 +1530,14 @@
 
       <div class="modal-footer">
         <button type="button" class="btn-receipt-close" id="btnCloseModal">Tutup</button>
-        <button type="button" class="btn-receipt-pdf" id="btnUnduhKuitansi">⬇ Unduh PDF</button>
-        <button type="button" class="btn-receipt-print" id="btnCetakKuitansi">Cetak Kuitansi</button>
+        <button type="button" class="btn-receipt-pdf" id="btnUnduhKuitansi">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Unduh PDF
+        </button>
+        <button type="button" class="btn-receipt-print" id="btnCetakKuitansi">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak Kuitansi
+        </button>
       </div>
     </div>
   </div>
@@ -1296,6 +1551,12 @@
     const HARGA_SERTIFIKAT = 100000;
     const TOTAL_SERTIFIKAT = 2000;
 
+    const THEME_META = {
+      blue: { meta: "#eef4ff", svg: "#0a2e5c" },
+      gray: { meta: "#f2f2f7", svg: "#1c1c1e" },
+      red: { meta: "#fff2f2", svg: "#641010" }
+    };
+
     const KONTAK_PANITIA = [
       { nama: "Abda'u", peran: "Ketua Panitia", hp: "0859 5139 1715", wa: "6285951391715" },
       { nama: "Anwar", peran: "Ketua Masjid", hp: "0852 6430 3871", wa: "6285264303871" },
@@ -1307,11 +1568,43 @@
       { nama: "Rizky", peran: "Panitia", hp: "0821 7059 3457", wa: "6282170593457" }
     ];
 
+    const ICON_RECEIPT_MINI = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`;
+
     let allData = [];
     let filteredData = [];
     let viewMode = "card";
     let activeReceipt = null;
     let toastTimer = null;
+
+    function moveThumb(controlId, thumbId) {
+      const control = document.getElementById(controlId);
+      const thumb = document.getElementById(thumbId);
+      if (!control || !thumb) return;
+      const active = control.querySelector(".seg-btn.active");
+      if (!active || active.offsetWidth === 0) return;
+      thumb.style.width = active.offsetWidth + "px";
+      thumb.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
+    }
+
+    function applyTheme(theme) {
+      const t = THEME_META[theme] ? theme : "blue";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("metaThemeColor").setAttribute("content", THEME_META[t].meta);
+      const svg = document.getElementById("rcHeartSvg");
+      if (svg) svg.setAttribute("stroke", THEME_META[t].svg);
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        const isActive = btn.dataset.setTheme === t;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      try { localStorage.setItem("masjid_theme", t); } catch (_) {}
+      moveThumb("themeControl", "themeThumb");
+    }
+
+    function positionAllThumbs() {
+      moveThumb("themeControl", "themeThumb");
+      moveThumb("viewControl", "viewThumb");
+    }
 
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, (c) => ({
@@ -1406,7 +1699,7 @@
     function renderContacts() {
       const grid = document.getElementById("contactGrid");
       grid.innerHTML = KONTAK_PANITIA.map((p) => {
-        const msg = encodeURIComponent(`Assalamu'alaikum Pak ${p.nama}, saya ingin bertanya / konfirmasi infaq Karpet & AC Masjid Al-Hidayah.`);
+        const msg = encodeURIComponent(`Assalamu'alaikum Pak ${p.nama}, saya ingin bertanya / konfirmasi infaq Program Pengadaan Karpet & AC Masjid Al-Hidayah.`);
         return `
           <a class="contact-item" href="https://wa.me/${p.wa}?text=${msg}" target="_blank" rel="noopener">
             <span class="contact-name">${escapeHtml(p.nama)}</span>
@@ -1474,7 +1767,7 @@
             <td>${escapeHtml(r.petugas)}</td>
             <td style="min-width:190px;">${escapeHtml(r.alamat || "-")}</td>
             <td class="col-actions" style="white-space:nowrap;">
-              <button type="button" class="btn-mini-receipt" data-receipt-idx="${i}">🧾 Kuitansi</button>
+              <button type="button" class="btn-mini-receipt" data-receipt-idx="${i}">${ICON_RECEIPT_MINI} Kuitansi</button>
             </td>
           </tr>
         `).join("");
@@ -1517,7 +1810,7 @@
               <span>${escapeHtml(formatTanggalIndo(r.tanggalRaw))}</span>
               <span class="meta-right">
                 <span>Petugas: ${escapeHtml(r.petugas)}</span>
-                <button type="button" class="btn-mini-receipt" data-receipt-idx="${i}">🧾 Kuitansi</button>
+                <button type="button" class="btn-mini-receipt" data-receipt-idx="${i}">${ICON_RECEIPT_MINI} Kuitansi</button>
               </span>
             </div>
           </article>`;
@@ -1582,6 +1875,7 @@
         return;
       }
       const btn = document.getElementById("btnUnduhKuitansi");
+      const original = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
       html2pdf().set({
@@ -1598,7 +1892,7 @@
         })
         .finally(() => {
           btn.disabled = false;
-          btn.textContent = "⬇ Unduh PDF";
+          btn.innerHTML = original;
         });
     }
 
@@ -1646,6 +1940,7 @@
 
     async function loadData() {
       const btn = document.getElementById("btnRefresh");
+      const original = btn.innerHTML;
       const box = document.getElementById("donorContainer");
       btn.disabled = true;
       btn.textContent = "Memuat...";
@@ -1661,9 +1956,14 @@
         box.innerHTML = `<div class="empty-state">Gagal memuat data. Periksa koneksi internet lalu tekan <strong>Perbarui</strong>.</div>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "↻ Perbarui";
+        btn.innerHTML = original;
       }
     }
+
+    // Event bindings
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+    });
 
     document.getElementById("donorContainer").addEventListener("click", (e) => {
       const receiptBtn = e.target.closest("[data-receipt-idx]");
@@ -1686,14 +1986,20 @@
     document.getElementById("btnViewCard").addEventListener("click", () => {
       viewMode = "card";
       document.getElementById("btnViewCard").classList.add("active");
+      document.getElementById("btnViewCard").setAttribute("aria-selected", "true");
       document.getElementById("btnViewTable").classList.remove("active");
+      document.getElementById("btnViewTable").setAttribute("aria-selected", "false");
+      moveThumb("viewControl", "viewThumb");
       renderDonatur();
     });
 
     document.getElementById("btnViewTable").addEventListener("click", () => {
       viewMode = "table";
       document.getElementById("btnViewTable").classList.add("active");
+      document.getElementById("btnViewTable").setAttribute("aria-selected", "true");
       document.getElementById("btnViewCard").classList.remove("active");
+      document.getElementById("btnViewCard").setAttribute("aria-selected", "false");
+      moveThumb("viewControl", "viewThumb");
       renderDonatur();
     });
 
@@ -1721,6 +2027,15 @@
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !document.getElementById("receiptModal").classList.contains("hidden")) closeReceipt();
     });
+    window.addEventListener("resize", positionAllThumbs);
+
+    let savedTheme = "blue";
+    try { savedTheme = localStorage.getItem("masjid_theme") || "blue"; } catch (_) {}
+    applyTheme(savedTheme);
+    positionAllThumbs();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionAllThumbs);
+    }
 
     renderContacts();
     loadData();
